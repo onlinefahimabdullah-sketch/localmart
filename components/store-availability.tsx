@@ -12,6 +12,7 @@ export function StoreAvailability({
   const pathname = usePathname();
   const [checking, setChecking] = useState(true);
   const [maintenanceMode, setMaintenanceMode] = useState(false);
+  const [availabilityError, setAvailabilityError] = useState(false);
 
   useEffect(() => {
     // Admin panel always remains accessible
@@ -34,12 +35,13 @@ export function StoreAvailability({
 
       if (cancelled) return;
 
-      if (!error && data) {
-        setMaintenanceMode(
-          data.setting_value?.toLowerCase() === "true"
-        );
-      } else {
+      if (error || !data) {
+        // Fail closed: do not expose the storefront when its availability cannot be verified.
+        setAvailabilityError(true);
         setMaintenanceMode(false);
+      } else {
+        setAvailabilityError(false);
+        setMaintenanceMode(data.setting_value?.toLowerCase() === "true");
       }
 
       setChecking(false);
@@ -59,6 +61,19 @@ export function StoreAvailability({
           <div className="mx-auto mb-4 h-9 w-9 animate-spin rounded-full border-4 border-gray-200 border-t-black" />
           <p className="text-sm text-gray-500">
             Loading store...
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  if (availabilityError) {
+    return (
+      <main className="min-h-screen flex items-center justify-center bg-gray-950 px-6 text-white">
+        <div className="max-w-lg text-center">
+          <h1 className="mb-4 text-3xl font-bold">Store Temporarily Unavailable</h1>
+          <p className="text-gray-400">
+            We cannot verify the store status right now. Please try again shortly.
           </p>
         </div>
       </main>
