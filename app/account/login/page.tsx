@@ -1,18 +1,27 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
   const supabase = createClient();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [message, setMessage] = useState(searchParams.get("verified") === "1" ? "Email verified successfully. You can now log in." : "");
-  const [error, setError] = useState(searchParams.get("error") === "auth_callback" ? "Email verification link is invalid or expired. Please try again." : "");
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("verified") === "1") {
+      setMessage("Email verified successfully. You can now log in.");
+    }
+    if (params.get("error") === "auth_callback") {
+      setError("Email verification link is invalid or expired. Please try again.");
+    }
+  }, []);
   const [loading, setLoading] = useState(false);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
