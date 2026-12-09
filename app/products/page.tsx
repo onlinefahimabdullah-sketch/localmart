@@ -6,20 +6,20 @@ import { supabase } from "@/lib/supabase";
 import { useCart } from "@/lib/cart-context";
 
 type Category = {
-  id: string;
+  id: number;
   name: string;
   slug: string;
 };
 
 type Product = {
-  id: string;
+  id: number;
   name: string;
   description: string | null;
   price: number;
   compare_price: number | null;
   stock_quantity: number;
   image: string | null;
-  category_id: string | null;
+  category_id: number | null;
 };
 
 export default function ProductsPage() {
@@ -97,7 +97,7 @@ export default function ProductsPage() {
 
     if (selectedCategory !== "all") {
       result = result.filter(
-        (product) => product.category_id === selectedCategory
+        (product) => String(product.category_id) === selectedCategory
       );
     }
 
