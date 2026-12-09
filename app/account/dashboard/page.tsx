@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { supabase } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
 
 type Order = {
   id: number;
@@ -25,6 +25,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     async function loadDashboard() {
+      const supabase = createClient();
       const { data: authData } = await supabase.auth.getUser();
       const user = authData.user;
 
