@@ -20,12 +20,12 @@ BEGIN
     RAISE EXCEPTION 'Administrator access required';
   END IF;
 
-  IF p_change_type NOT IN ('increase', 'decrease', 'adjustment') THEN
+  IF p_change_type IS NULL OR p_change_type NOT IN ('increase', 'decrease', 'adjustment') THEN
     RAISE EXCEPTION 'Invalid inventory change type';
   END IF;
 
-  IF p_quantity IS NULL OR p_quantity <= 0 THEN
-    RAISE EXCEPTION 'Quantity must be a positive integer';
+  IF p_quantity IS NULL OR p_quantity < 0 OR (p_change_type <> 'adjustment' AND p_quantity = 0) THEN
+    RAISE EXCEPTION 'Quantity must be positive; exact stock adjustment may be zero';
   END IF;
 
   SELECT stock_quantity
@@ -60,8 +60,9 @@ BEGIN
     new_stock, note, created_by
   )
   VALUES (
-    p_product_id, p_change_type, p_quantity, v_previous_stock,
-    v_new_stock, NULLIF(pg_catalog.btrim(COALESCE(p_note, '')), ''),
+    p_product_id, p_change_type,
+    CASE WHEN p_change_type = 'adjustment' THEN GREATEST(ABS(v_new_stock - v_previous_stock), 1) ELSE p_quantity END,
+    v_previous_stock, v_new_stock, NULLIF(pg_catalog.btrim(COALESCE(p_note, '')), ''),
     auth.uid()
   );
 
@@ -96,7 +97,7 @@ BEGIN
     RAISE EXCEPTION 'Administrator access required';
   END IF;
 
-  IF p_status NOT IN ('pending', 'paid', 'failed', 'refunded') THEN
+  IF p_status IS NULL OR p_status NOT IN ('pending', 'paid', 'failed', 'refunded') THEN
     RAISE EXCEPTION 'Invalid payment status';
   END IF;
 
