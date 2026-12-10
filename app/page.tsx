@@ -46,7 +46,7 @@ export default async function Home() {
       tone: design?.tone || "from-lime-100 to-emerald-50",
     };
   });
-  const categories = storeCategories.length ? storeCategories : categoryDesign;
+  const categories = storeCategories;
 
   const storeName = setting("store_name", "LocalMart");
   const logoUrl = setting("logo_url");
