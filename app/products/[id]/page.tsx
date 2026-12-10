@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useCart } from "@/lib/cart-context";
+import { createClient } from "@/lib/supabase/client";
 
 type Product = {
   id: number;
@@ -30,6 +31,8 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+  const [wishlistMessage, setWishlistMessage] = useState("");
+  const [wishlistBusy, setWishlistBusy] = useState(false);
 
   useEffect(() => {
     async function loadProduct() {
@@ -111,6 +114,32 @@ export default function ProductDetailsPage() {
         </Link>
       </main>
     );
+  }
+
+  async function addToWishlist() {
+    setWishlistMessage("");
+    setWishlistBusy(true);
+    const client = createClient();
+    const { data: authData, error: authError } = await client.auth.getUser();
+
+    if (authError || !authData.user) {
+      setWishlistBusy(false);
+      setWishlistMessage("Please log in to save products to your wishlist.");
+      return;
+    }
+
+    const { error: insertError } = await client
+      .from("wishlist")
+      .insert({ user_id: authData.user.id, product_id: product.id });
+
+    setWishlistBusy(false);
+    if (insertError?.code === "23505") {
+      setWishlistMessage("This product is already in your wishlist.");
+    } else if (insertError) {
+      setWishlistMessage("Could not save this product. Please try again.");
+    } else {
+      setWishlistMessage("Added to your wishlist.");
+    }
   }
 
   const imageUrl = product.image_url || product.image;
@@ -222,6 +251,18 @@ export default function ProductDetailsPage() {
                     </button>
                   </div>
                 </div>
+
+            <button
+              type="button"
+              onClick={addToWishlist}
+              disabled={wishlistBusy}
+              className="mt-3 rounded-xl border border-emerald-200 px-7 py-3 font-semibold text-emerald-800 transition hover:bg-emerald-50 disabled:opacity-60"
+            >
+              {wishlistBusy ? "Saving..." : "♡ Add to Wishlist"}
+            </button>
+            {wishlistMessage && (
+              <p role="status" className="mt-3 text-sm font-medium text-emerald-700">{wishlistMessage}</p>
+            )}
 
                 <button
   onClick={() => {
