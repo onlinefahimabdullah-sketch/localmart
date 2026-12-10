@@ -83,7 +83,6 @@ export default function AdminCustomersPage() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   async function loadCustomers() {
-    setLoading(true);
     setError("");
 
     const [profileResult, orderResult] = await Promise.all([
@@ -118,7 +117,7 @@ export default function AdminCustomersPage() {
   }
 
   useEffect(() => {
-    loadCustomers();
+    void Promise.resolve().then(loadCustomers);
   }, []);
 
   const allCustomers = useMemo(() => {
@@ -239,7 +238,7 @@ export default function AdminCustomersPage() {
             </div>
 
             <button
-              onClick={loadCustomers}
+              onClick={() => { setLoading(true); void loadCustomers(); }}
               disabled={loading}
               className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 disabled:opacity-50"
             >
