@@ -389,13 +389,13 @@ export default function CheckoutPage() {
 
               <div className="space-y-3">
                 {[
-                  { id: "cod", label: "Cash on Delivery", description: "Pay when your order arrives" },
-                  { id: "bkash", label: "bKash", description: "Mobile financial service" },
-                  { id: "nagad", label: "Nagad", description: "Mobile financial service" },
-                  { id: "rocket", label: "Rocket", description: "Mobile financial service" },
+                  { id: "cod", label: "Cash on Delivery", description: "Pay when your order arrives", enabled: true },
+                  { id: "bkash", label: "bKash", description: "Online payment setup is pending", enabled: false },
+                  { id: "nagad", label: "Nagad", description: "Online payment setup is pending", enabled: false },
+                  { id: "rocket", label: "Rocket", description: "Online payment setup is pending", enabled: false },
                 ].map((method) => (
-                  <label key={method.id} className="flex cursor-pointer items-center gap-3 rounded-xl border p-4 hover:border-emerald-600">
-                    <input type="radio" name="payment" value={method.id} checked={payment === method.id} onChange={() => setPayment(method.id)} />
+                  <label key={method.id} className={`flex items-center gap-3 rounded-xl border p-4 ${method.enabled ? "cursor-pointer hover:border-emerald-600" : "cursor-not-allowed bg-slate-50 opacity-60"}`}>
+                    <input type="radio" name="payment" value={method.id} checked={payment === method.id} disabled={!method.enabled} onChange={() => setPayment(method.id)} />
                     <div>
                       <p className="font-bold">{method.label}</p>
                       <p className="text-sm text-slate-500">{method.description}</p>
