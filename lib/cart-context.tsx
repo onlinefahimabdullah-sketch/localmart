@@ -35,21 +35,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem("localmart-cart");
+    void Promise.resolve().then(() => {
+      try {
+        const savedCart = localStorage.getItem("localmart-cart");
 
-      if (savedCart) {
-        const parsed = JSON.parse(savedCart);
+        if (savedCart) {
+          const parsed = JSON.parse(savedCart);
 
-        if (Array.isArray(parsed)) {
-          setItems(parsed);
+          if (Array.isArray(parsed)) {
+            setItems(parsed);
+          }
         }
+      } catch {
+        localStorage.removeItem("localmart-cart");
+      } finally {
+        setLoading(false);
       }
-    } catch {
-      localStorage.removeItem("localmart-cart");
-    } finally {
-      setLoading(false);
-    }
+    });
   }, []);
 
   useEffect(() => {
