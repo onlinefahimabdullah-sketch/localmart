@@ -129,30 +129,21 @@ export default function AdminPaymentsPage() {
     setSavingId(payment.id);
     setMessage("");
 
-    const { error: paymentError } = await supabase
-      .from("payments")
-      .update({ status: newStatus })
-      .eq("id", payment.id);
+    const { error: updateError } = await supabase.rpc(
+      "admin_update_payment_status",
+      {
+        p_payment_id: payment.id,
+        p_status: newStatus,
+      }
+    );
 
-    if (paymentError) {
-      setMessage("Payment Status পরিবর্তন হয়নি: " + paymentError.message);
+    if (updateError) {
+      setMessage("Payment Status পরিবর্তন হয়নি: " + updateError.message);
       setSavingId(null);
       return;
     }
 
-    const { error: orderError } = await supabase
-      .from("orders")
-      .update({ payment_status: newStatus })
-      .eq("id", payment.order_id);
-
-    if (orderError) {
-      setMessage(
-        "Payment Status পরিবর্তন হয়েছে, কিন্তু Order Status Sync হয়নি: " +
-          orderError.message
-      );
-    } else {
-      setMessage("Payment Status সফলভাবে পরিবর্তন হয়েছে।");
-    }
+    setMessage("Payment এবং সংশ্লিষ্ট Order Status সফলভাবে Sync হয়েছে।");
 
     await loadData();
     setSavingId(null);
