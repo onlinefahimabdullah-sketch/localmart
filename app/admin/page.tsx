@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
           </div>
 
           <span className="rounded-full bg-blue-950 px-4 py-2 text-sm text-blue-300">
-            Super Admin
+            Store Admin
           </span>
         </div>
       </header>
