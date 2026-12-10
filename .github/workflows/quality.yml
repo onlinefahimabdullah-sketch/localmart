@@ -6,9 +6,11 @@ on:
       - master
       - audit/phase-0-foundation
       - "feature/**"
+      - "design/**"
   pull_request:
     branches:
       - master
+      - audit/phase-0-foundation
 
 concurrency:
   group: quality-${{ github.ref }}
