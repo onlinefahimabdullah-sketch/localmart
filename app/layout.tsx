@@ -1,18 +1,28 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
 import { StoreAvailability } from "@/components/store-availability";
+import { StoreChrome } from "@/components/store-chrome";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const notoSansBengali = Noto_Sans_Bengali({
+  variable: "--font-bengali",
+  subsets: ["bengali", "latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -32,6 +42,8 @@ export default function RootLayout({
         geistSans.variable +
         " " +
         geistMono.variable +
+        " " +
+        notoSansBengali.variable +
         " h-full antialiased"
       }
     >
@@ -44,7 +56,10 @@ export default function RootLayout({
               </main>
             }
           >
-            <StoreAvailability>{children}</StoreAvailability>
+            <StoreAvailability>
+              <StoreChrome />
+              {children}
+            </StoreAvailability>
           </Suspense>
         </CartProvider>
       </body>

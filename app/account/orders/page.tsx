@@ -30,9 +30,9 @@ type OrderItem = {
 const statusStyle: Record<string, string> = {
   pending: "bg-amber-50 text-amber-700",
   confirmed: "bg-sky-50 text-sky-700",
-  processing: "bg-blue-50 text-blue-700",
+  processing: "bg-lime-50 text-lime-800",
   shipped: "bg-violet-50 text-violet-700",
-  delivered: "bg-emerald-50 text-emerald-700",
+  delivered: "bg-lime-50 text-lime-700",
   cancelled: "bg-red-50 text-red-700",
   returned: "bg-slate-100 text-slate-700",
 };
@@ -93,11 +93,11 @@ export default function OrdersPage() {
   const label = (value: string) => value.replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
 
   if (loading) {
-    return <main className="flex min-h-screen items-center justify-center bg-slate-50"><p className="text-slate-500">Loading your orders...</p></main>;
+    return <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]"><p className="text-slate-500">Loading your orders...</p></main>;
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900">My Orders</h1>
@@ -111,7 +111,7 @@ export default function OrdersPage() {
             <div className="text-4xl">📦</div>
             <h2 className="mt-3 text-lg font-semibold text-slate-900">No orders yet</h2>
             <p className="mt-1 text-sm text-slate-500">Your confirmed purchases will appear here.</p>
-            <Link href="/products" className="mt-5 inline-block rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white">Start Shopping</Link>
+            <Link href="/products" className="mt-5 inline-block rounded-xl bg-lime-500 px-5 py-3 font-semibold text-white">Start Shopping</Link>
           </div>
         ) : (
           <div className="space-y-5">
@@ -135,7 +135,7 @@ export default function OrdersPage() {
                     <div><p className="text-xs text-slate-500">Items</p><p className="mt-1 font-semibold text-slate-800">{orderItems.length || "—"} product line(s)</p></div>
                   </div>
 
-                  <button type="button" onClick={() => setExpanded(isExpanded ? null : order.id)} aria-expanded={isExpanded} className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                  <button type="button" onClick={() => setExpanded(isExpanded ? null : order.id)} aria-expanded={isExpanded} className="rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#f7f9f6]">
                     {isExpanded ? "Hide Order Details" : "View Order Details"}
                   </button>
 
@@ -154,7 +154,7 @@ export default function OrdersPage() {
                           </div>
                         ) : <p className="mt-2 text-sm text-slate-500">No item details available.</p>}
                       </div>
-                      <div className="rounded-xl bg-slate-50 p-4 text-sm">
+                      <div className="rounded-xl bg-[#f7f9f6] p-4 text-sm">
                         <div className="flex justify-between py-1"><span className="text-slate-500">Subtotal</span><span>{money(order.subtotal)}</span></div>
                         <div className="flex justify-between py-1"><span className="text-slate-500">Delivery</span><span>{money(order.delivery_fee)}</span></div>
                         <div className="flex justify-between py-1"><span className="text-slate-500">Discount</span><span>−{money(order.discount)}</span></div>
@@ -169,7 +169,7 @@ export default function OrdersPage() {
           </div>
         )}
 
-        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-emerald-700 hover:underline">← Back to Dashboard</Link>
+        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-lime-700 hover:underline">← Back to Dashboard</Link>
       </div>
     </main>
   );

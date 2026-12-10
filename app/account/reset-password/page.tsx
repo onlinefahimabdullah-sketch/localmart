@@ -47,31 +47,31 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6] px-5 py-12">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lg md:p-10">
-        <Link href="/" className="text-2xl font-black text-emerald-700">LocalMart<span className="text-amber-500">.</span></Link>
+        <Link href="/" className="text-2xl font-black text-lime-700">LocalMart<span className="text-amber-500">.</span></Link>
         <h1 className="mt-9 text-3xl font-black">Set New Password</h1>
         <p className="mt-2 text-slate-500">Choose a strong password with at least 8 characters.</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label htmlFor="new-password" className="mb-2 block text-sm font-semibold">New Password</label>
-            <input id="new-password" required minLength={8} type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+            <input id="new-password" required minLength={8} type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="At least 8 characters" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
           </div>
           <div>
             <label htmlFor="confirm-new-password" className="mb-2 block text-sm font-semibold">Confirm New Password</label>
-            <input id="confirm-new-password" required minLength={8} type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter password again" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+            <input id="confirm-new-password" required minLength={8} type="password" autoComplete="new-password" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} placeholder="Enter password again" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
           </div>
 
           {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</p>}
-          {message && <p role="status" className="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">{message}</p>}
+          {message && <p role="status" className="rounded-xl bg-lime-50 p-4 text-sm font-semibold text-lime-800">{message}</p>}
 
-          <button type="submit" disabled={loading} className="w-full rounded-xl bg-emerald-700 py-4 font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={loading} className="w-full rounded-xl bg-lime-500 py-4 font-bold text-white hover:bg-lime-600 disabled:cursor-not-allowed disabled:opacity-60">
             {loading ? "Updating Password..." : "Update Password"}
           </button>
         </form>
 
-        <Link href="/account/login" className="mt-7 block text-center text-sm font-semibold text-emerald-700">Back to Login</Link>
+        <Link href="/account/login" className="mt-7 block text-center text-sm font-semibold text-lime-700">Back to Login</Link>
       </div>
     </main>
   );

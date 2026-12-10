@@ -33,6 +33,31 @@ export async function proxy(request: NextRequest) {
 
   await supabase.auth.getClaims();
 
+  const pathname = request.nextUrl.pathname;
+  const isAdminRoute = pathname.startsWith("/admin");
+  const isAdminLogin = pathname === "/admin/login";
+
+  if (isAdminRoute && !isAdminLogin) {
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    const { data: isStoreAdmin, error: adminCheckError } = user
+      ? await supabase.rpc("is_store_admin")
+      : { data: false, error: null };
+
+    if (!user || adminCheckError || isStoreAdmin !== true) {
+      const loginUrl = new URL("/admin/login", request.url);
+      const redirectResponse = NextResponse.redirect(loginUrl);
+
+      response.cookies.getAll().forEach((cookie) => {
+        redirectResponse.cookies.set(cookie);
+      });
+
+      return redirectResponse;
+    }
+  }
+
   return response;
 }
 

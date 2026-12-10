@@ -228,27 +228,27 @@ export default function AddressesPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50">
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]">
         <p className="text-slate-500">Loading your addresses...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">My Addresses</h1>
             <p className="mt-2 text-slate-500">Manage your delivery addresses.</p>
           </div>
-          <button onClick={openNewForm} className="rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white transition hover:bg-emerald-800">
+          <button onClick={openNewForm} className="rounded-xl bg-lime-500 px-5 py-3 font-semibold text-white transition hover:bg-lime-600">
             + Add New Address
           </button>
         </div>
 
         {error && <p role="alert" className="mb-5 rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</p>}
-        {message && <p role="status" className="mb-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">{message}</p>}
+        {message && <p role="status" className="mb-5 rounded-xl bg-lime-50 p-4 text-sm text-lime-800">{message}</p>}
 
         {formOpen && (
           <form onSubmit={saveAddress} className="mb-8 space-y-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
@@ -276,12 +276,12 @@ export default function AddressesPage() {
                   value={form[key]}
                   onChange={(event) => setForm({ ...form, [key]: event.target.value })}
                   placeholder={key === "phone" ? "01XXXXXXXXX" : label}
-                  className="w-full rounded-xl border border-slate-200 p-3 outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100"
+                  className="w-full rounded-xl border border-slate-200 p-3 outline-none focus:border-lime-500 focus:ring-2 focus:ring-emerald-100"
                 />
               </div>
             ))}
             <div className="flex flex-wrap gap-3">
-              <button type="submit" disabled={saving} className="rounded-xl bg-emerald-700 px-6 py-3 font-semibold text-white disabled:opacity-60">{saving ? "Saving..." : "Save Address"}</button>
+              <button type="submit" disabled={saving} className="rounded-xl bg-lime-500 px-6 py-3 font-semibold text-white disabled:opacity-60">{saving ? "Saving..." : "Save Address"}</button>
               <button type="button" onClick={() => setFormOpen(false)} className="rounded-xl border border-slate-200 px-6 py-3 font-semibold text-slate-700">Cancel</button>
             </div>
           </form>
@@ -292,14 +292,14 @@ export default function AddressesPage() {
             <article key={address.id} className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <h2 className="text-lg font-bold text-slate-900">📍 {address.label}</h2>
-                {address.is_default && <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">Default</span>}
+                {address.is_default && <span className="rounded-full bg-lime-50 px-3 py-1 text-xs font-semibold text-lime-700">Default</span>}
               </div>
               <p className="font-semibold text-slate-900">{address.full_name}</p>
               <p className="mt-1 text-slate-600">{address.phone}</p>
               <p className="mt-1 text-slate-600">{[address.address_line, address.area, address.district].filter(Boolean).join(", ")}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <button onClick={() => editAddress(address)} className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700">Edit</button>
-                {!address.is_default && <button disabled={busyId === address.id} onClick={() => makeDefault(address.id)} className="rounded-lg border border-emerald-200 px-4 py-2 text-sm font-semibold text-emerald-700 disabled:opacity-60">Set Default</button>}
+                {!address.is_default && <button disabled={busyId === address.id} onClick={() => makeDefault(address.id)} className="rounded-lg border border-lime-200 px-4 py-2 text-sm font-semibold text-lime-700 disabled:opacity-60">Set Default</button>}
                 <button disabled={busyId === address.id} onClick={() => deleteAddress(address.id)} className="rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-600 disabled:opacity-60">Delete</button>
               </div>
             </article>
@@ -309,12 +309,12 @@ export default function AddressesPage() {
               <div className="text-4xl">📍</div>
               <p className="mt-3 font-semibold text-slate-800">No addresses saved yet</p>
               <p className="mt-1 text-sm text-slate-500">Add a delivery address to make checkout easier.</p>
-              <button onClick={openNewForm} className="mt-5 rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white">Add Your First Address</button>
+              <button onClick={openNewForm} className="mt-5 rounded-xl bg-lime-500 px-5 py-3 font-semibold text-white">Add Your First Address</button>
             </div>
           )}
         </div>
 
-        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-emerald-700 hover:underline">← Back to Dashboard</Link>
+        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-lime-700 hover:underline">← Back to Dashboard</Link>
       </div>
     </main>
   );

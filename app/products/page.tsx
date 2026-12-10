@@ -75,8 +75,19 @@ export default function ProductsPage() {
             "পণ্য লোড করা যায়নি।"
         );
       } else {
-        setCategories(categoryResult.data || []);
+        const loadedCategories = categoryResult.data || [];
+        setCategories(loadedCategories);
         setProducts(productResult.data || []);
+
+        const requestedCategory = new URLSearchParams(window.location.search).get("category");
+        if (requestedCategory) {
+          const normalized = requestedCategory.trim().toLowerCase();
+          const match = loadedCategories.find((category) =>
+            category.slug?.trim().toLowerCase() === normalized ||
+            category.name?.trim().toLowerCase() === normalized
+          );
+          setSelectedCategory(match ? String(match.id) : "__not_found__");
+        }
       }
 
       setLoading(false);
@@ -152,7 +163,7 @@ export default function ProductsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -171,7 +182,7 @@ export default function ProductsPage() {
 
           <Link
             href="/cart"
-            className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-lime-700"
+            className="rounded-xl bg-lime-600 px-5 py-3 text-sm font-bold text-white hover:bg-lime-700"
           >
             🛒 কার্ট দেখুন
           </Link>
@@ -198,6 +209,7 @@ export default function ProductsPage() {
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none"
           >
             <option value="all">সব ক্যাটাগরি</option>
+            {selectedCategory === "__not_found__" && <option value="__not_found__">ক্যাটাগরি পাওয়া যায়নি</option>}
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
@@ -226,7 +238,7 @@ export default function ProductsPage() {
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="rounded-xl bg-white py-20 text-center text-gray-500">
-            কোনো পণ্য পাওয়া যায়নি।
+            {selectedCategory === "__not_found__" ? "এই ক্যাটাগরিটি পাওয়া যায়নি।" : "কোনো পণ্য পাওয়া যায়নি।"}
           </div>
         ) : (
           <>
@@ -304,7 +316,7 @@ export default function ProductsPage() {
                       type="button"
                       disabled={product.stock_quantity <= 0}
                       onClick={() => handleAddToCart(product)}
-                      className="w-full rounded-lg bg-slate-900 py-3 text-sm font-bold text-white transition hover:bg-lime-600 disabled:cursor-not-allowed disabled:bg-gray-300"
+                      className="w-full rounded-lg bg-lime-600 py-3 text-sm font-bold text-white transition hover:bg-lime-600 disabled:cursor-not-allowed disabled:bg-gray-300"
                     >
                       {product.stock_quantity > 0
                         ? "🛒 কার্টে যোগ করুন"
