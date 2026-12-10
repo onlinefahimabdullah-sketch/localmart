@@ -230,7 +230,7 @@ export default function AdminOrdersPage() {
             <button
               onClick={() => { setLoading(true); void loadOrders(); }}
               disabled={loading}
-              className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-gray-700 disabled:opacity-50"
+              className="rounded-lg bg-lime-500 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-lime-400 disabled:opacity-50"
             >
               {loading ? "Loading..." : "Refresh Orders"}
             </button>
@@ -288,13 +288,13 @@ export default function AdminOrdersPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search order number, customer name or phone..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-lime-500"
               />
 
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-lime-500"
               >
                 <option value="all">All Order Statuses</option>
                 {ORDER_STATUSES.map((status) => (
