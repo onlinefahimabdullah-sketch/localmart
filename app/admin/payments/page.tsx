@@ -43,7 +43,6 @@ export default function AdminPaymentsPage() {
   const [message, setMessage] = useState("");
 
   async function loadData() {
-    setLoading(true);
     setMessage("");
 
     const { data: paymentData, error: paymentError } = await supabase
@@ -81,7 +80,7 @@ export default function AdminPaymentsPage() {
   }
 
   useEffect(() => {
-    loadData();
+    void Promise.resolve().then(loadData);
   }, []);
 
   const orderMap = useMemo(() => {
@@ -222,7 +221,7 @@ export default function AdminPaymentsPage() {
           </select>
 
           <button
-            onClick={loadData}
+            onClick={() => { setLoading(true); void loadData(); }}
             className="rounded-xl bg-gray-900 px-5 py-3 font-medium text-white"
           >
             Refresh
