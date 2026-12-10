@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import AdminSidebar from "@/components/admin-sidebar";
 
 type Order = {
   id: number;
@@ -215,8 +214,7 @@ export default function AdminOrdersPage() {
 
   return (
     <div className="min-h-screen bg-gray-100 md:flex">
-      <AdminSidebar />
-
+    
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
