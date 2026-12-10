@@ -39,7 +39,7 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lg md:p-10">
         <Link href="/" className="text-2xl font-black text-emerald-700">LocalMart<span className="text-amber-500">.</span></Link>
         <h1 className="mt-9 text-3xl font-black">Forgot Password?</h1>
-        <p className="mt-2 text-slate-500">Enter your account email and we'll send you a secure password reset link.</p>
+        <p className="mt-2 text-slate-500">Enter your account email and we will send you a secure password reset link.</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
