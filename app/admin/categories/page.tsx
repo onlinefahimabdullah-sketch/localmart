@@ -334,7 +334,7 @@ export default function AdminCategoriesPage() {
 
                 <tbody className="divide-y divide-slate-800">
                   {filteredCategories.map((category) => (
-                    <tr key={category.id} className="hover:bg-slate-800/40">
+                    <tr key={category.id} className="hover:bg-slate-50">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           {category.image_url ? (
@@ -344,7 +344,7 @@ export default function AdminCategoriesPage() {
                               className="h-12 w-12 rounded-lg object-cover"
                             />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-800 text-xs text-slate-500">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500">
                               No Image
                             </div>
                           )}
