@@ -14,16 +14,18 @@ export default function LoginPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("verified") === "1") {
-      setMessage("Email verified successfully. You can now log in.");
-    }
-    if (params.get("error") === "auth_callback") {
-      setError("Email verification or password reset link is invalid or expired. Please try again.");
-    }
-    if (params.get("password_reset") === "1") {
-      setMessage("Your password has been updated. Please log in with your new password.");
-    }
+    void Promise.resolve().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("verified") === "1") {
+        setMessage("Email verified successfully. You can now log in.");
+      }
+      if (params.get("error") === "auth_callback") {
+        setError("Email verification or password reset link is invalid or expired. Please try again.");
+      }
+      if (params.get("password_reset") === "1") {
+        setMessage("Your password has been updated. Please log in with your new password.");
+      }
+    });
   }, []);
   const [loading, setLoading] = useState(false);
 
