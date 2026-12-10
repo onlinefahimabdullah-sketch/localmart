@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCart } from "@/lib/cart-context";
 
 const links = [
   { href: "/", label: "Home" },
@@ -13,6 +14,7 @@ const links = [
 
 export function StoreChrome() {
   const pathname = usePathname();
+  const { cartCount } = useCart();
 
   if (pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/auth")) {
     return null;
@@ -37,7 +39,7 @@ export function StoreChrome() {
                 aria-current={active ? "page" : undefined}
                 className={`rounded-full px-3 py-2 text-xs font-bold transition sm:px-4 sm:text-sm ${active ? "bg-lime-100 text-lime-900" : "text-slate-600 hover:bg-slate-100 hover:text-slate-950"}`}
               >
-                {link.label}
+                {link.label === "Cart" && cartCount > 0 ? "Cart · " + cartCount : link.label}
               </Link>
             );
           })}
