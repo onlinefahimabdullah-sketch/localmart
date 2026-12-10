@@ -107,11 +107,11 @@ export default function WishlistPage() {
   }
 
   if (loading) {
-    return <main className="flex min-h-screen items-center justify-center bg-slate-50"><p className="text-slate-500">Loading your wishlist...</p></main>;
+    return <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]"><p className="text-slate-500">Loading your wishlist...</p></main>;
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-5xl">
         <h1 className="text-3xl font-bold text-slate-900">My Wishlist <span aria-hidden="true">♥</span></h1>
         <p className="mb-8 mt-2 text-slate-500">Your favorite products in one place.</p>
@@ -123,7 +123,7 @@ export default function WishlistPage() {
             <div className="text-4xl">♡</div>
             <h2 className="mt-3 text-lg font-semibold text-slate-900">Your wishlist is empty</h2>
             <p className="mt-1 text-sm text-slate-500">Save products you love and find them here later.</p>
-            <Link href="/products" className="mt-5 inline-block rounded-xl bg-emerald-700 px-5 py-3 font-semibold text-white">Explore Products</Link>
+            <Link href="/products" className="mt-5 inline-block rounded-xl bg-lime-500 px-5 py-3 font-semibold text-white">Explore Products</Link>
           </div>
         ) : (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -153,7 +153,7 @@ export default function WishlistPage() {
                         <p className="text-lg font-bold text-slate-900">৳{Number(product.price).toLocaleString("en-BD")}</p>
                         {product.compare_price && product.compare_price > product.price && <p className="text-sm text-slate-400 line-through">৳{Number(product.compare_price).toLocaleString("en-BD")}</p>}
                       </div>
-                      <p className={`mt-2 text-xs font-medium ${product.stock_quantity > 0 ? "text-emerald-700" : "text-red-600"}`}>{product.stock_quantity > 0 ? "In stock" : "Out of stock"}</p>
+                      <p className={`mt-2 text-xs font-medium ${product.stock_quantity > 0 ? "text-lime-700" : "text-red-600"}`}>{product.stock_quantity > 0 ? "In stock" : "Out of stock"}</p>
                     </div>
                   </Link>
                   <div className="px-5 pb-5">
@@ -167,7 +167,7 @@ export default function WishlistPage() {
           </div>
         )}
 
-        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-emerald-700 hover:underline">← Back to Dashboard</Link>
+        <Link href="/account/dashboard" className="mt-8 inline-block text-sm font-semibold text-lime-700 hover:underline">← Back to Dashboard</Link>
       </div>
     </main>
   );
