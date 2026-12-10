@@ -79,7 +79,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-7 text-center text-sm text-slate-500">
-          Don't have an account? <Link href="/account/register" className="font-bold text-emerald-700">Create Account</Link>
+          Do not have an account? <Link href="/account/register" className="font-bold text-emerald-700">Create Account</Link>
         </p>
         <Link href="/" className="mt-7 block text-center text-sm text-slate-500 hover:text-emerald-700">← Back to Home</Link>
       </div>
