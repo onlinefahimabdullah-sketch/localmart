@@ -332,7 +332,7 @@ export default function AdminProductsPage() {
                   setShowForm(false);
                   setMessage("");
                 }}
-                className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-100"
               >
                 Close
               </button>
@@ -563,7 +563,7 @@ export default function AdminProductsPage() {
 
                 <tbody className="divide-y divide-slate-800">
                   {filteredProducts.map((product) => (
-                    <tr key={product.id} className="hover:bg-slate-800/40">
+                    <tr key={product.id} className="hover:bg-slate-50">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           {product.image_url || product.image ? (
@@ -573,7 +573,7 @@ export default function AdminProductsPage() {
                               className="h-12 w-12 rounded-lg object-cover"
                             />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-800 text-xs text-slate-500">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500">
                               No Image
                             </div>
                           )}
