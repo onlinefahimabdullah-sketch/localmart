@@ -12,6 +12,7 @@ type OrderResult = {
   subtotal: number;
   delivery_fee: number;
   total: number;
+  email_saved?: boolean | null;
 };
 
 export default function CheckoutPage() {
@@ -21,6 +22,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [requiresLogin, setRequiresLogin] = useState(false);
 
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [settingsError, setSettingsError] = useState(false);
@@ -119,6 +121,14 @@ export default function CheckoutPage() {
     setErrorMessage("");
 
     try {
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData.user) {
+        setRequiresLogin(true);
+        setErrorMessage("Please log in to your LocalMart account before placing an order. This lets you track your order from your account.");
+        return;
+      }
+      setRequiresLogin(false);
+
       const fullAddress =
         form.district.trim() +
         ", " +
@@ -150,8 +160,17 @@ export default function CheckoutPage() {
       }
 
       const result = data as OrderResult;
+      let emailSaved: boolean | null = null;
 
-      setOrderResult(result);
+      if (form.email.trim()) {
+        const { error: emailError } = await supabase.rpc("set_customer_order_email", {
+          p_order_id: result.order_id,
+          p_email: form.email.trim().toLowerCase(),
+        });
+        emailSaved = !emailError;
+      }
+
+      setOrderResult({ ...result, email_saved: emailSaved });
       clearCart();
     } catch (error) {
       const message =
@@ -264,6 +283,11 @@ export default function CheckoutPage() {
         <p className="mt-5 max-w-md text-sm text-slate-500">
           Your order is currently pending. Online payment methods are not connected to a payment gateway yet.
         </p>
+        {orderResult.email_saved === false && (
+          <p role="status" className="mt-3 max-w-md text-sm text-amber-700">
+            Your order was placed, but the contact email could not be saved. Please contact the store with your order number.
+          </p>
+        )}
 
         <Link
           href="/products"
@@ -425,8 +449,16 @@ export default function CheckoutPage() {
             </div>
 
             {errorMessage && (
-              <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 {errorMessage}
+                {requiresLogin && (
+                  <Link
+                    href="/account/login?next=/checkout"
+                    className="mt-3 inline-block font-bold text-emerald-800 underline"
+                  >
+                    Log in to continue checkout
+                  </Link>
+                )}
               </div>
             )}
 
