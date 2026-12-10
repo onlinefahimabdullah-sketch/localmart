@@ -294,32 +294,32 @@ export default function AdminProductsPage() {
   });
 
   return (
-    <main className="min-h-screen bg-slate-950 p-5 text-white md:p-8">
+    <main className="min-h-screen bg-[#f7f9f6] p-5 text-slate-900 md:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Products</h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-500">
               Manage your store products, prices and inventory.
             </p>
           </div>
 
           <button
             onClick={openAddForm}
-            className="rounded-xl bg-blue-600 px-5 py-3 font-semibold hover:bg-blue-500"
+            className="rounded-xl bg-lime-500 px-5 py-3 font-semibold hover:bg-lime-400"
           >
             + Add New Product
           </button>
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-200">
+          <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
             {message}
           </div>
         )}
 
         {showForm && (
-          <section className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
             <div className="mb-6 flex items-center justify-between gap-3">
               <h2 className="text-xl font-bold">
                 {editingProduct ? "Edit Product" : "Add New Product"}
@@ -332,7 +332,7 @@ export default function AdminProductsPage() {
                   setShowForm(false);
                   setMessage("");
                 }}
-                className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600 hover:bg-slate-800"
               >
                 Close
               </button>
@@ -341,32 +341,32 @@ export default function AdminProductsPage() {
             <form onSubmit={handleSaveProduct}>
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Product Name *
                   </label>
                   <input
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                     placeholder="Enter product name"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     SKU
                   </label>
                   <input
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                     placeholder="Product SKU"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Price (৳) *
                   </label>
                   <input
@@ -376,12 +376,12 @@ export default function AdminProductsPage() {
                     step="0.01"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Compare Price (৳)
                   </label>
                   <input
@@ -390,12 +390,12 @@ export default function AdminProductsPage() {
                     step="0.01"
                     value={comparePrice}
                     onChange={(e) => setComparePrice(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Stock Quantity *
                   </label>
                   <input
@@ -404,18 +404,18 @@ export default function AdminProductsPage() {
                     min="0"
                     value={stock}
                     onChange={(e) => setStock(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Category
                   </label>
                   <select
                     value={categoryId}
                     onChange={(e) => setCategoryId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   >
                     <option value="">Select Category</option>
                     {categories.map((category) => (
@@ -426,8 +426,8 @@ export default function AdminProductsPage() {
                   </select>
                 </div>
 
-                <div className="md:col-span-2 rounded-xl border border-slate-700 bg-slate-950 p-5">
-                  <label className="mb-3 block text-sm font-semibold text-slate-200">
+                <div className="md:col-span-2 rounded-xl border border-slate-200 bg-white p-5">
+                  <label className="mb-3 block text-sm font-semibold text-slate-700">
                     Upload Product Image
                   </label>
 
@@ -439,7 +439,7 @@ export default function AdminProductsPage() {
                       const file = e.target.files?.[0] || null;
                       setSelectedImage(file);
                     }}
-                    className="block w-full cursor-pointer text-sm text-slate-300 file:mr-4 file:rounded-lg file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-blue-500"
+                    className="block w-full cursor-pointer text-sm text-slate-600 file:mr-4 file:rounded-lg file:border-0 file:bg-lime-500 file:px-4 file:py-2 file:font-semibold file:text-white hover:file:bg-blue-500"
                   />
 
                   <p className="mt-3 text-xs text-slate-500">
@@ -454,40 +454,40 @@ export default function AdminProductsPage() {
 
                   {!selectedImage && imageUrl && (
                     <div className="mt-4">
-                      <p className="mb-2 text-xs text-slate-400">
+                      <p className="mb-2 text-xs text-slate-500">
                         Current product image
                       </p>
                       <img
                         src={imageUrl}
                         alt="Current product"
-                        className="h-28 w-28 rounded-xl border border-slate-700 object-cover"
+                        className="h-28 w-28 rounded-xl border border-slate-200 object-cover"
                       />
                     </div>
                   )}
 
-                  <div className="mt-5 border-t border-slate-800 pt-4">
-                    <label className="mb-2 block text-xs text-slate-400">
+                  <div className="mt-5 border-t border-slate-200 pt-4">
+                    <label className="mb-2 block text-xs text-slate-500">
                       Or use an existing Image URL
                     </label>
                     <input
                       type="url"
                       value={imageUrl}
                       onChange={(e) => setImageUrl(e.target.value)}
-                      className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-blue-500"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                       placeholder="https://example.com/image.jpg"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Description
                   </label>
                   <textarea
                     rows={4}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                     placeholder="Write product description..."
                   />
                 </div>
@@ -496,7 +496,7 @@ export default function AdminProductsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
+                className="mt-6 rounded-xl bg-lime-500 px-6 py-3 font-semibold hover:bg-lime-400 disabled:opacity-50"
               >
                 {saving
                   ? "Uploading and Saving..."
@@ -509,48 +509,48 @@ export default function AdminProductsPage() {
         )}
 
         <section className="mb-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Total Products</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Total Products</p>
             <p className="mt-2 text-3xl font-bold">{products.length}</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Active Products</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Active Products</p>
             <p className="mt-2 text-3xl font-bold text-green-400">
               {products.filter((p) => p.is_active).length}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Out of Stock</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Out of Stock</p>
             <p className="mt-2 text-3xl font-bold text-red-400">
               {products.filter((p) => p.stock_quantity <= 0).length}
             </p>
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-          <div className="border-b border-slate-800 p-5">
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 p-5">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by product name or SKU..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
             />
           </div>
 
           {loading ? (
-            <div className="p-10 text-center text-slate-400">
+            <div className="p-10 text-center text-slate-500">
               Loading products...
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="p-10 text-center text-slate-400">
+            <div className="p-10 text-center text-slate-500">
               No products found.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[850px] text-left text-sm">
-                <thead className="bg-slate-950 text-slate-400">
+                <thead className="bg-white text-slate-500">
                   <tr>
                     <th className="px-5 py-4">Product</th>
                     <th className="px-5 py-4">SKU</th>
@@ -582,7 +582,7 @@ export default function AdminProductsPage() {
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 text-slate-400">
+                      <td className="px-5 py-4 text-slate-500">
                         {product.sku || "-"}
                       </td>
 
