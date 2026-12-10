@@ -91,12 +91,12 @@ export function StoreAvailability({
           </p>
 
           <h1 className="mb-5 text-3xl font-bold sm:text-5xl">
-            We'll Be Back Soon
+            We Will Be Back Soon
           </h1>
 
           <p className="text-base leading-7 text-gray-400">
             Our store is currently undergoing scheduled
-            maintenance. We're working to improve your
+            maintenance. We are working to improve your
             shopping experience. Please visit us again soon.
           </p>
 
