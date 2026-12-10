@@ -1,6 +1,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
+export const instant = false;
+
 type RecentOrder = {
   id: number;
   order_number: string;
