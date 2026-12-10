@@ -222,7 +222,7 @@ export default function AdminPaymentsPage() {
 
           <button
             onClick={() => { setLoading(true); void loadData(); }}
-            className="rounded-xl bg-gray-900 px-5 py-3 font-medium text-slate-900"
+            className="rounded-xl bg-lime-500 px-5 py-3 font-medium text-slate-900"
           >
             Refresh
           </button>
