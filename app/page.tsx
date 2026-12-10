@@ -96,7 +96,7 @@ export default async function Home() {
         </div>
         <div className="mx-auto flex max-w-[1440px] items-center gap-7 overflow-x-auto px-4 pb-3 text-xs font-semibold text-slate-500 sm:px-7 lg:px-10">
           <Link href="/products" className="whitespace-nowrap text-slate-900 hover:text-lime-700">Shop all</Link>
-          {categories.slice(0, 6).map((category) => <Link href={`/products?category=${encodeURIComponent("slug" in category ? category.slug : category.name)}`} key={category.name} className="whitespace-nowrap hover:text-lime-700">{category.name}</Link>)}
+          {categories.slice(0, 6).map((category) => <Link href={`/products?category=${encodeURIComponent(category.slug)}`} key={category.name} className="whitespace-nowrap hover:text-lime-700">{category.name}</Link>)}
           <Link href="/products" className="whitespace-nowrap text-lime-700">Special offers ↗</Link>
         </div>
       </header>
@@ -146,7 +146,7 @@ export default async function Home() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5">
           {categories.map((category) => (
-            <Link href={`/products?category=${encodeURIComponent("slug" in category ? category.slug : category.name)}`} key={category.name} className="group relative overflow-hidden rounded-[22px] border border-slate-100 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-lime-200 hover:shadow-xl hover:shadow-lime-900/5 sm:rounded-[26px] sm:p-6">
+            <Link href={`/products?category=${encodeURIComponent(category.slug)}`} key={category.name} className="group relative overflow-hidden rounded-[22px] border border-slate-100 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:border-lime-200 hover:shadow-xl hover:shadow-lime-900/5 sm:rounded-[26px] sm:p-6">
               <div className={`flex aspect-[1.55/1] items-center justify-center rounded-[17px] bg-gradient-to-br ${category.tone} text-5xl transition duration-300 group-hover:scale-[1.02] sm:text-6xl`}>{category.icon}</div>
               <div className="mt-4 flex items-center justify-between gap-2"><div><h3 className="text-sm font-extrabold text-slate-900 sm:text-base">{category.name}</h3><p className="mt-1 text-[11px] text-slate-500">{category.note}</p></div><span className="text-lg text-lime-700 transition group-hover:translate-x-1">↗</span></div>
             </Link>
