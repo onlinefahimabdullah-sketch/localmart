@@ -223,7 +223,7 @@ export default function InventoryPage() {
           <button
             onClick={() => { setLoading(true); void loadData(); }}
             disabled={loading}
-            className="rounded-xl bg-gray-900 px-5 py-3 text-slate-900 disabled:opacity-50"
+            className="rounded-xl bg-lime-500 px-5 py-3 text-slate-900 disabled:opacity-50"
           >
             Refresh
           </button>
