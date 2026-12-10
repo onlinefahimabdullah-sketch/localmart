@@ -42,12 +42,7 @@ export default function AdminSettingsPage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
   async function loadSettings() {
-    setLoading(true);
     setMessage("");
 
     const { data, error } = await supabase
@@ -77,6 +72,10 @@ export default function AdminSettingsPage() {
     setSettings(loaded);
     setLoading(false);
   }
+
+  useEffect(() => {
+    void Promise.resolve().then(loadSettings);
+  }, []);
 
   function updateField<K extends keyof Settings>(
     key: K,
