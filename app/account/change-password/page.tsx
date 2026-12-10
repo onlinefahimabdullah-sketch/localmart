@@ -67,7 +67,7 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 p-6">
+    <main className="min-h-screen bg-[#f7f9f6] p-6">
       <div className="mx-auto max-w-xl">
         <h1 className="mb-2 text-3xl font-bold text-slate-900">Change Password</h1>
         <p className="mb-8 text-slate-500">Verify your current password before choosing a new one.</p>
@@ -87,12 +87,12 @@ export default function ChangePasswordPage() {
           </div>
 
           {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-          {message && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-700">{message}</p>}
+          {message && <p role="status" className="rounded-lg bg-lime-50 p-3 text-sm text-lime-700">{message}</p>}
 
-          <button type="submit" disabled={loading} className="w-full rounded-lg bg-emerald-700 py-3 font-semibold text-white disabled:opacity-50">
+          <button type="submit" disabled={loading} className="w-full rounded-lg bg-lime-500 py-3 font-semibold text-white disabled:opacity-50">
             {loading ? "Updating Password..." : "Update Password"}
           </button>
-          <Link href="/account/dashboard" className="block text-center text-sm font-semibold text-emerald-700">← Back to Dashboard</Link>
+          <Link href="/account/dashboard" className="block text-center text-sm font-semibold text-lime-700">← Back to Dashboard</Link>
         </form>
       </div>
     </main>
