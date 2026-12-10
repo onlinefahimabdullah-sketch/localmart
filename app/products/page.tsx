@@ -163,7 +163,7 @@ export default function ProductsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
@@ -182,7 +182,7 @@ export default function ProductsPage() {
 
           <Link
             href="/cart"
-            className="rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white hover:bg-lime-700"
+            className="rounded-xl bg-lime-600 px-5 py-3 text-sm font-bold text-white hover:bg-lime-700"
           >
             🛒 কার্ট দেখুন
           </Link>
@@ -316,7 +316,7 @@ export default function ProductsPage() {
                       type="button"
                       disabled={product.stock_quantity <= 0}
                       onClick={() => handleAddToCart(product)}
-                      className="w-full rounded-lg bg-slate-900 py-3 text-sm font-bold text-white transition hover:bg-lime-600 disabled:cursor-not-allowed disabled:bg-gray-300"
+                      className="w-full rounded-lg bg-lime-600 py-3 text-sm font-bold text-white transition hover:bg-lime-600 disabled:cursor-not-allowed disabled:bg-gray-300"
                     >
                       {product.stock_quantity > 0
                         ? "🛒 কার্টে যোগ করুন"
