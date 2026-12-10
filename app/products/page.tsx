@@ -75,8 +75,19 @@ export default function ProductsPage() {
             "পণ্য লোড করা যায়নি।"
         );
       } else {
-        setCategories(categoryResult.data || []);
+        const loadedCategories = categoryResult.data || [];
+        setCategories(loadedCategories);
         setProducts(productResult.data || []);
+
+        const requestedCategory = new URLSearchParams(window.location.search).get("category");
+        if (requestedCategory) {
+          const normalized = requestedCategory.trim().toLowerCase();
+          const match = loadedCategories.find((category) =>
+            category.slug?.trim().toLowerCase() === normalized ||
+            category.name?.trim().toLowerCase() === normalized
+          );
+          if (match) setSelectedCategory(String(match.id));
+        }
       }
 
       setLoading(false);
