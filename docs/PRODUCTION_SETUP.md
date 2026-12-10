@@ -51,7 +51,7 @@ The first administrator must already have a matching active row in `public.admin
 
 ## 6. Payments and delivery
 
-Cash on Delivery is the only enabled checkout method until merchant integrations are configured. bKash, Nagad, and Rocket are shown as unavailable rather than accepting orders with no real payment flow.
+Customer checkout requires login so every new order is linked to its owner's order history. Cash on Delivery is the only enabled checkout method until merchant integrations are configured. bKash, Nagad, and Rocket are shown as unavailable rather than accepting orders with no real payment flow.
 
 Before enabling online payments, obtain the official merchant credentials, complete the provider's onboarding, configure server-side secrets (never `NEXT_PUBLIC_*`), and implement/test provider callbacks and signature verification. Similarly, connect a delivery provider only after obtaining its API credentials and agreeing on service areas, rates, and return workflows.
 
