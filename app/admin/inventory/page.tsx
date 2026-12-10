@@ -223,7 +223,7 @@ export default function InventoryPage() {
           <button
             onClick={() => { setLoading(true); void loadData(); }}
             disabled={loading}
-            className="rounded-xl bg-gray-900 px-5 py-3 text-white disabled:opacity-50"
+            className="rounded-xl bg-gray-900 px-5 py-3 text-slate-900 disabled:opacity-50"
           >
             Refresh
           </button>
@@ -349,7 +349,7 @@ export default function InventoryPage() {
               <button
                 type="submit"
                 disabled={saving || loading}
-                className="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-lime-500 px-6 py-3 font-semibold text-slate-900 hover:bg-blue-700 disabled:opacity-50"
               >
                 {saving ? "Updating..." : "Update Stock"}
               </button>
