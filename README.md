@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LocalMart
 
-## Getting Started
+LocalMart is a **single-vendor e-commerce store** built with Next.js 16, React, Tailwind CSS, and Supabase.
 
-First, run the development server:
+## Core features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Storefront, product catalogue, categories, product detail, search, and cart
+- Customer registration, email confirmation, login, profile, password management, and address book
+- Wishlist and customer order history
+- Authenticated checkout with Cash on Delivery
+- Admin dashboard, product/category management, orders, customers, payments, inventory, and store settings
+- Supabase Row Level Security and restricted database functions
+
+LocalMart is not a multi-vendor marketplace. Products, pricing, inventory, and store operations are managed centrally.
+
+## Local development
+
+1. Install Node.js (use the version supported by the deployment environment).
+2. Install dependencies:
+
+   ```powershell
+   npm.cmd ci
+   ```
+
+3. Create `.env.local` in the project root:
+
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY
+   ```
+
+4. Start the development server:
+
+   ```powershell
+   npm.cmd run dev
+   ```
+
+5. Open [http://localhost:3000](http://localhost:3000).
+
+## Quality checks
+
+Run these before deployment:
+
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+GitHub Actions runs the same checks on pushes and pull requests.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Database and production configuration
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Read [Production Setup and Launch Checklist](docs/PRODUCTION_SETUP.md) before applying migrations or deploying. It documents the required Supabase migrations, Auth redirect URLs, Storage bucket, admin access, payment limitations, and end-to-end acceptance checks.
 
-## Learn More
+**Do not commit `.env.local`, Supabase service-role keys, payment credentials, or other secrets.** Keep merchant secrets server-side only.
 
-To learn more about Next.js, take a look at the following resources:
+## Current payment status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Cash on Delivery is enabled. bKash, Nagad, and Rocket remain unavailable in checkout until official merchant credentials, provider callbacks, and verification are implemented and tested.
