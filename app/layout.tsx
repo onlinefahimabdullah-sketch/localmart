@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
@@ -36,9 +37,15 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         <CartProvider>
-          <StoreAvailability>
-            {children}
-          </StoreAvailability>
+          <Suspense
+            fallback={
+              <main className="flex min-h-screen items-center justify-center bg-white">
+                <p className="text-sm text-slate-500">Loading store...</p>
+              </main>
+            }
+          >
+            <StoreAvailability>{children}</StoreAvailability>
+          </Suspense>
         </CartProvider>
       </body>
     </html>
