@@ -142,7 +142,7 @@ export default function InventoryPage() {
     const productId = Number(selectedProduct);
     const amount = Number(quantity);
 
-    if (!productId || !Number.isInteger(amount) || amount <= 0) {
+    if (!productId || !Number.isInteger(amount) || amount < 0 || (changeType !== "adjustment" && amount === 0)) {
       setMessage("সঠিক Product এবং Quantity নির্বাচন করো।");
       return;
     }
@@ -320,7 +320,7 @@ export default function InventoryPage() {
 
               <input
                 type="number"
-                min="1"
+                min={changeType === "adjustment" ? "0" : "1"}
                 step="1"
                 required
                 value={quantity}
