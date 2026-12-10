@@ -79,7 +79,7 @@ export default function CartPage() {
 
   if (loading || !settingsLoaded) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50">
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]">
         <div className="text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-gray-200 border-t-lime-600" />
           <p className="text-gray-500">Your cart is loading...</p>
@@ -89,7 +89,7 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-10">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-10">
       <div className="mx-auto max-w-6xl">
 
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
@@ -133,12 +133,12 @@ export default function CartPage() {
             </h2>
 
             <p className="mt-3 text-gray-500">
-              Looks like you haven't added anything to your cart yet.
+              Looks like you have not added anything to your cart yet.
             </p>
 
             <Link
               href="/products"
-              className="mt-8 inline-block rounded-xl bg-slate-900 px-8 py-4 font-bold text-white transition hover:bg-lime-600"
+              className="mt-8 inline-block rounded-xl bg-lime-600 px-8 py-4 font-bold text-white transition hover:bg-lime-600"
             >
               Explore Products →
             </Link>
@@ -169,7 +169,7 @@ export default function CartPage() {
                     </p>
                   </>
                 ) : (
-                  <p className="font-semibold text-emerald-700">
+                  <p className="font-semibold text-lime-700">
                     ✓ Congratulations! You unlocked Free Delivery.
                   </p>
                 )}
@@ -288,7 +288,7 @@ export default function CartPage() {
                 <div className="border-t border-dashed border-gray-200 pt-5">
                   <div className="flex justify-between text-lg font-black">
                     <span>Total</span>
-                    <span className="text-emerald-700">
+                    <span className="text-lime-700">
                       ৳{total.toLocaleString("en-BD")}
                     </span>
                   </div>
@@ -297,7 +297,7 @@ export default function CartPage() {
 
               <Link
                 href="/checkout"
-                className="mt-7 block rounded-xl bg-slate-900 px-5 py-4 text-center font-bold text-white transition hover:bg-lime-600"
+                className="mt-7 block rounded-xl bg-lime-600 px-5 py-4 text-center font-bold text-white transition hover:bg-lime-600"
               >
                 Proceed to Checkout →
               </Link>

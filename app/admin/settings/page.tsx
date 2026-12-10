@@ -42,12 +42,7 @@ export default function AdminSettingsPage() {
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    loadSettings();
-  }, []);
-
   async function loadSettings() {
-    setLoading(true);
     setMessage("");
 
     const { data, error } = await supabase
@@ -77,6 +72,10 @@ export default function AdminSettingsPage() {
     setSettings(loaded);
     setLoading(false);
   }
+
+  useEffect(() => {
+    void Promise.resolve().then(loadSettings);
+  }, []);
 
   function updateField<K extends keyof Settings>(
     key: K,
@@ -171,7 +170,7 @@ export default function AdminSettingsPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-500";
+    "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-lime-500";
 
   if (loading) {
     return (
@@ -182,7 +181,7 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 text-gray-900 md:p-8">
+    <div className="min-h-screen bg-[#f7f9f6] p-4 text-gray-900 md:p-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Store Settings</h1>
@@ -192,7 +191,7 @@ export default function AdminSettingsPage() {
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+          <div className="mb-5 rounded-xl border border-lime-200 bg-lime-50 p-4 text-sm text-lime-800">
             {message}
           </div>
         )}
@@ -243,7 +242,7 @@ export default function AdminSettingsPage() {
                 </label>
 
                 {settings.logo_url && (
-                  <div className="mb-4 rounded-xl border bg-gray-50 p-4">
+                  <div className="mb-4 rounded-xl border bg-[#f7f9f6] p-4">
                     <p className="mb-3 text-xs font-semibold text-gray-500">
                       Current Logo Preview
                     </p>
@@ -279,7 +278,7 @@ export default function AdminSettingsPage() {
                 </p>
 
                 {uploading && (
-                  <p className="mt-3 text-sm font-medium text-blue-600">
+                  <p className="mt-3 text-sm font-medium text-lime-700">
                     Logo Upload হচ্ছে...
                   </p>
                 )}
@@ -424,7 +423,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-lime-500 px-6 py-4 font-semibold text-slate-900 hover:bg-blue-700 disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save All Settings"}
           </button>

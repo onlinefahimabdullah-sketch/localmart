@@ -42,7 +42,6 @@ export default function InventoryPage() {
   const [note, setNote] = useState("");
 
   async function loadData() {
-    setLoading(true);
 
     const [productResult, historyResult, settingsResult] =
       await Promise.all([
@@ -98,7 +97,7 @@ export default function InventoryPage() {
   }
 
   useEffect(() => {
-    loadData();
+    void Promise.resolve().then(loadData);
   }, []);
 
   const totalStock = products.reduce(
@@ -142,7 +141,7 @@ export default function InventoryPage() {
     const productId = Number(selectedProduct);
     const amount = Number(quantity);
 
-    if (!productId || !Number.isInteger(amount) || amount <= 0) {
+    if (!productId || !Number.isInteger(amount) || amount < 0 || (changeType !== "adjustment" && amount === 0)) {
       setMessage("সঠিক Product এবং Quantity নির্বাচন করো।");
       return;
     }
@@ -179,13 +178,15 @@ export default function InventoryPage() {
 
     setSaving(true);
 
-    const { error: updateError } = await supabase
-      .from("products")
-      .update({
-        stock_quantity: newStock,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", productId);
+    const { error: updateError } = await supabase.rpc(
+      "admin_adjust_product_stock",
+      {
+        p_product_id: productId,
+        p_change_type: changeType,
+        p_quantity: amount,
+        p_note: note.trim() || null,
+      }
+    );
 
     if (updateError) {
       setMessage("Stock Update হয়নি: " + updateError.message);
@@ -193,28 +194,7 @@ export default function InventoryPage() {
       return;
     }
 
-    const { data: authData } = await supabase.auth.getUser();
-
-    const { error: historyError } = await supabase
-      .from("inventory_history")
-      .insert({
-        product_id: productId,
-        change_type: changeType,
-        quantity: amount,
-        previous_stock: previousStock,
-        new_stock: newStock,
-        note: note.trim() || null,
-        created_by: authData.user?.id || null,
-      });
-
-    if (historyError) {
-      setMessage(
-        "Stock Update হয়েছে, কিন্তু History Save হয়নি: " +
-          historyError.message
-      );
-    } else {
-      setMessage("Stock সফলভাবে Update হয়েছে!");
-    }
+    setMessage("Stock এবং Inventory History সফলভাবে Update হয়েছে!");
 
     setQuantity("1");
     setNote("");
@@ -228,7 +208,7 @@ export default function InventoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 text-gray-900 md:p-8">
+    <div className="min-h-screen bg-[#f7f9f6] p-4 text-gray-900 md:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -241,16 +221,16 @@ export default function InventoryPage() {
           </div>
 
           <button
-            onClick={loadData}
+            onClick={() => { setLoading(true); void loadData(); }}
             disabled={loading}
-            className="rounded-xl bg-gray-900 px-5 py-3 text-white disabled:opacity-50"
+            className="rounded-xl bg-lime-500 px-5 py-3 text-slate-900 disabled:opacity-50"
           >
             Refresh
           </button>
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+          <div className="mb-5 rounded-xl border border-lime-200 bg-lime-50 p-4 text-sm text-lime-800">
             {message}
           </div>
         )}
@@ -339,7 +319,7 @@ export default function InventoryPage() {
 
               <input
                 type="number"
-                min="1"
+                min={changeType === "adjustment" ? "0" : "1"}
                 step="1"
                 required
                 value={quantity}
@@ -369,7 +349,7 @@ export default function InventoryPage() {
               <button
                 type="submit"
                 disabled={saving || loading}
-                className="w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+                className="w-full rounded-xl bg-lime-500 px-6 py-3 font-semibold text-slate-900 hover:bg-blue-700 disabled:opacity-50"
               >
                 {saving ? "Updating..." : "Update Stock"}
               </button>
@@ -413,7 +393,7 @@ export default function InventoryPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[650px] text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600">
+                <thead className="bg-[#f7f9f6] text-gray-600">
                   <tr>
                     <th className="p-4">Product</th>
                     <th className="p-4">SKU</th>
@@ -479,7 +459,7 @@ export default function InventoryPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[750px] text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600">
+                <thead className="bg-[#f7f9f6] text-gray-600">
                   <tr>
                     <th className="p-4">Product</th>
                     <th className="p-4">Type</th>

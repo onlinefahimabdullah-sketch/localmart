@@ -45,28 +45,28 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-950 px-5 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+    <main className="min-h-screen flex items-center justify-center bg-[#f7f9f6] px-5 py-10">
+      <div className="w-full max-w-md rounded-[28px] border border-slate-200 bg-white p-8 shadow-xl shadow-slate-900/[0.06]">
         <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-white">
+          <h1 className="text-3xl font-extrabold tracking-tight text-slate-950">
             LocalMart
           </h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <p className="mt-2 text-sm text-slate-500">
             Administration Portal
           </p>
         </div>
 
-        <h2 className="mb-2 text-2xl font-semibold text-white">
+        <h2 className="mb-2 text-2xl font-semibold text-slate-950">
           Admin Login
         </h2>
 
-        <p className="mb-6 text-sm text-slate-400">
+        <p className="mb-6 text-sm text-slate-500">
           Sign in with your authorized administrator account.
         </p>
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="mb-2 block text-sm text-slate-300">
+            <label className="mb-2 block text-sm text-slate-600">
               Email Address
             </label>
             <input
@@ -75,12 +75,12 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@example.com"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-700 bg-[#f7f9f6] px-4 py-3 text-slate-950 outline-none focus:border-lime-400"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm text-slate-300">
+            <label className="mb-2 block text-sm text-slate-600">
               Password
             </label>
             <input
@@ -89,7 +89,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-700 bg-[#f7f9f6] px-4 py-3 text-slate-950 outline-none focus:border-lime-400"
             />
           </div>
 
@@ -102,7 +102,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-500 disabled:opacity-50"
+            className="w-full rounded-xl bg-lime-400 px-4 py-3 font-semibold text-slate-950 transition hover:bg-lime-300 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In"}
           </button>

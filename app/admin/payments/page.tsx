@@ -43,7 +43,6 @@ export default function AdminPaymentsPage() {
   const [message, setMessage] = useState("");
 
   async function loadData() {
-    setLoading(true);
     setMessage("");
 
     const { data: paymentData, error: paymentError } = await supabase
@@ -81,7 +80,7 @@ export default function AdminPaymentsPage() {
   }
 
   useEffect(() => {
-    loadData();
+    void Promise.resolve().then(loadData);
   }, []);
 
   const orderMap = useMemo(() => {
@@ -129,30 +128,21 @@ export default function AdminPaymentsPage() {
     setSavingId(payment.id);
     setMessage("");
 
-    const { error: paymentError } = await supabase
-      .from("payments")
-      .update({ status: newStatus })
-      .eq("id", payment.id);
+    const { error: updateError } = await supabase.rpc(
+      "admin_update_payment_status",
+      {
+        p_payment_id: payment.id,
+        p_status: newStatus,
+      }
+    );
 
-    if (paymentError) {
-      setMessage("Payment Status পরিবর্তন হয়নি: " + paymentError.message);
+    if (updateError) {
+      setMessage("Payment Status পরিবর্তন হয়নি: " + updateError.message);
       setSavingId(null);
       return;
     }
 
-    const { error: orderError } = await supabase
-      .from("orders")
-      .update({ payment_status: newStatus })
-      .eq("id", payment.order_id);
-
-    if (orderError) {
-      setMessage(
-        "Payment Status পরিবর্তন হয়েছে, কিন্তু Order Status Sync হয়নি: " +
-          orderError.message
-      );
-    } else {
-      setMessage("Payment Status সফলভাবে পরিবর্তন হয়েছে।");
-    }
+    setMessage("Payment এবং সংশ্লিষ্ট Order Status সফলভাবে Sync হয়েছে।");
 
     await loadData();
     setSavingId(null);
@@ -168,7 +158,7 @@ export default function AdminPaymentsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 text-gray-900 md:p-8">
+    <div className="min-h-screen bg-[#f7f9f6] p-4 text-gray-900 md:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Payment Management</h1>
@@ -178,7 +168,7 @@ export default function AdminPaymentsPage() {
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+          <div className="mb-5 rounded-xl border border-lime-200 bg-lime-50 p-4 text-sm text-lime-800">
             {message}
           </div>
         )}
@@ -214,7 +204,7 @@ export default function AdminPaymentsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Order number, customer, phone বা Transaction ID খুঁজো..."
-            className="w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-blue-500"
+            className="w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-lime-500"
           />
 
           <select
@@ -231,8 +221,8 @@ export default function AdminPaymentsPage() {
           </select>
 
           <button
-            onClick={loadData}
-            className="rounded-xl bg-gray-900 px-5 py-3 font-medium text-white"
+            onClick={() => { setLoading(true); void loadData(); }}
+            className="rounded-xl bg-lime-500 px-5 py-3 font-medium text-slate-900"
           >
             Refresh
           </button>
@@ -250,7 +240,7 @@ export default function AdminPaymentsPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[1050px] text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600">
+                <thead className="bg-[#f7f9f6] text-gray-600">
                   <tr>
                     <th className="p-4">Order</th>
                     <th className="p-4">Customer</th>
@@ -268,7 +258,7 @@ export default function AdminPaymentsPage() {
                     const currentStatus = payment.status || "pending";
 
                     return (
-                      <tr key={payment.id} className="hover:bg-gray-50">
+                      <tr key={payment.id} className="hover:bg-[#f7f9f6]">
                         <td className="p-4 font-semibold">
                           {order?.order_number || `#${payment.order_id}`}
                         </td>

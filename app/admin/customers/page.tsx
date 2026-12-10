@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import AdminSidebar from "@/components/admin-sidebar";
 
 type Profile = {
   id: string;
@@ -56,7 +55,7 @@ function dateFormat(value: string | null) {
 function statusColor(status: string) {
   const colors: Record<string, string> = {
     pending: "bg-yellow-100 text-yellow-800",
-    confirmed: "bg-blue-100 text-blue-800",
+    confirmed: "bg-blue-100 text-lime-800",
     processing: "bg-indigo-100 text-indigo-800",
     shipped: "bg-purple-100 text-purple-800",
     delivered: "bg-green-100 text-green-800",
@@ -64,7 +63,7 @@ function statusColor(status: string) {
     returned: "bg-orange-100 text-orange-800",
   };
 
-  return colors[status] || "bg-gray-100 text-gray-700";
+  return colors[status] || "bg-[#f7f9f6] text-gray-700";
 }
 
 function normalizePhone(phone: string) {
@@ -83,7 +82,6 @@ export default function AdminCustomersPage() {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   async function loadCustomers() {
-    setLoading(true);
     setError("");
 
     const [profileResult, orderResult] = await Promise.all([
@@ -118,7 +116,7 @@ export default function AdminCustomersPage() {
   }
 
   useEffect(() => {
-    loadCustomers();
+    void Promise.resolve().then(loadCustomers);
   }, []);
 
   const allCustomers = useMemo(() => {
@@ -222,9 +220,8 @@ export default function AdminCustomersPage() {
   );
 
   return (
-    <div className="min-h-screen bg-gray-100 md:flex">
-      <AdminSidebar />
-
+    <div className="min-h-screen bg-[#f7f9f6] md:flex">
+    
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
 
@@ -239,9 +236,9 @@ export default function AdminCustomersPage() {
             </div>
 
             <button
-              onClick={loadCustomers}
+              onClick={() => { setLoading(true); void loadCustomers(); }}
               disabled={loading}
-              className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 disabled:opacity-50"
+              className="rounded-lg bg-lime-500 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-lime-400 disabled:opacity-50"
             >
               {loading ? "Loading..." : "Refresh"}
             </button>
@@ -263,7 +260,7 @@ export default function AdminCustomersPage() {
 
             <div className="rounded-xl border border-gray-200 bg-white p-5">
               <p className="text-sm text-gray-500">Registered Customers</p>
-              <p className="mt-2 text-3xl font-bold text-blue-600">
+              <p className="mt-2 text-3xl font-bold text-lime-700">
                 {registeredCount}
               </p>
             </div>
@@ -290,13 +287,13 @@ export default function AdminCustomersPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search customer name or phone..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-lime-500"
               />
 
               <select
                 value={typeFilter}
                 onChange={(event) => setTypeFilter(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-lime-500"
               >
                 <option value="all">All Customers</option>
                 <option value="registered">Registered Customers</option>
@@ -390,7 +387,7 @@ export default function AdminCustomersPage() {
                             : customer.key
                         )
                       }
-                      className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                      className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f7f9f6]"
                     >
                       {selectedKey === customer.key
                         ? "Hide Details"
@@ -424,7 +421,7 @@ export default function AdminCustomersPage() {
 
                 <button
                   onClick={() => setSelectedKey(null)}
-                  className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-700 hover:bg-[#f7f9f6]"
                 >
                   Close
                 </button>
@@ -481,13 +478,13 @@ export default function AdminCustomersPage() {
                 </h3>
 
                 {selected.orders.length === 0 ? (
-                  <p className="rounded-lg bg-gray-50 p-6 text-center text-sm text-gray-500">
+                  <p className="rounded-lg bg-[#f7f9f6] p-6 text-center text-sm text-gray-500">
                     এই Customer এখনো কোনো Order করেননি।
                   </p>
                 ) : (
                   <div className="overflow-x-auto rounded-lg border border-gray-200">
                     <table className="w-full min-w-[650px] text-left text-sm">
-                      <thead className="bg-gray-100 text-gray-600">
+                      <thead className="bg-[#f7f9f6] text-gray-600">
                         <tr>
                           <th className="p-3">Order Number</th>
                           <th className="p-3">Date</th>

@@ -180,32 +180,32 @@ export default function AdminCategoriesPage() {
   );
 
   return (
-    <main className="min-h-screen bg-slate-950 p-5 text-white md:p-8">
+    <main className="min-h-screen bg-[#f7f9f6] p-5 text-slate-900 md:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold">Categories</h1>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-slate-500">
               Manage your store product categories.
             </p>
           </div>
 
           <button
             onClick={openAddForm}
-            className="rounded-xl bg-blue-600 px-5 py-3 font-semibold hover:bg-blue-500"
+            className="rounded-xl bg-lime-500 px-5 py-3 font-semibold hover:bg-lime-400"
           >
             + Add Category
           </button>
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-slate-700 bg-slate-900 p-4 text-sm text-slate-200">
+          <div className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-700">
             {message}
           </div>
         )}
 
         {showForm && (
-          <section className="mb-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+          <section className="mb-8 rounded-2xl border border-slate-200 bg-white p-6">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl font-bold">
                 {editingCategory ? "Edit Category" : "Add New Category"}
@@ -218,7 +218,7 @@ export default function AdminCategoriesPage() {
                   setShowForm(false);
                   setMessage("");
                 }}
-                className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300"
+                className="rounded-lg border border-slate-200 px-4 py-2 text-sm text-slate-600"
               >
                 Close
               </button>
@@ -227,7 +227,7 @@ export default function AdminCategoriesPage() {
             <form onSubmit={handleSave}>
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Category Name *
                   </label>
                   <input
@@ -235,12 +235,12 @@ export default function AdminCategoriesPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Example: Electronics"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Category Image URL
                   </label>
                   <input
@@ -248,12 +248,12 @@ export default function AdminCategoriesPage() {
                     value={imageUrl}
                     onChange={(e) => setImageUrl(e.target.value)}
                     placeholder="https://example.com/image.jpg"
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="mb-2 block text-sm text-slate-300">
+                  <label className="mb-2 block text-sm text-slate-600">
                     Description
                   </label>
                   <textarea
@@ -261,7 +261,7 @@ export default function AdminCategoriesPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     placeholder="Describe this category..."
-                    className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+                    className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
                   />
                 </div>
               </div>
@@ -269,7 +269,7 @@ export default function AdminCategoriesPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="mt-6 rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-500 disabled:opacity-50"
+                className="mt-6 rounded-xl bg-lime-500 px-6 py-3 font-semibold hover:bg-lime-400 disabled:opacity-50"
               >
                 {saving
                   ? "Saving..."
@@ -282,48 +282,48 @@ export default function AdminCategoriesPage() {
         )}
 
         <section className="mb-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Total Categories</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Total Categories</p>
             <p className="mt-2 text-3xl font-bold">{categories.length}</p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Active Categories</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Active Categories</p>
             <p className="mt-2 text-3xl font-bold text-green-400">
               {categories.filter((c) => c.is_active).length}
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-800 bg-slate-900 p-5">
-            <p className="text-sm text-slate-400">Inactive Categories</p>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5">
+            <p className="text-sm text-slate-500">Inactive Categories</p>
             <p className="mt-2 text-3xl font-bold text-red-400">
               {categories.filter((c) => !c.is_active).length}
             </p>
           </div>
         </section>
 
-        <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-          <div className="border-b border-slate-800 p-5">
+        <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 p-5">
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search categories..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 outline-none focus:border-blue-500"
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-lime-500"
             />
           </div>
 
           {loading ? (
-            <div className="p-10 text-center text-slate-400">
+            <div className="p-10 text-center text-slate-500">
               Loading categories...
             </div>
           ) : filteredCategories.length === 0 ? (
-            <div className="p-10 text-center text-slate-400">
+            <div className="p-10 text-center text-slate-500">
               No categories found.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[650px] text-left text-sm">
-                <thead className="bg-slate-950 text-slate-400">
+                <thead className="bg-white text-slate-500">
                   <tr>
                     <th className="px-5 py-4">Category</th>
                     <th className="px-5 py-4">Slug</th>
@@ -334,7 +334,7 @@ export default function AdminCategoriesPage() {
 
                 <tbody className="divide-y divide-slate-800">
                   {filteredCategories.map((category) => (
-                    <tr key={category.id} className="hover:bg-slate-800/40">
+                    <tr key={category.id} className="hover:bg-slate-50">
                       <td className="px-5 py-4">
                         <div className="flex items-center gap-3">
                           {category.image_url ? (
@@ -344,7 +344,7 @@ export default function AdminCategoriesPage() {
                               className="h-12 w-12 rounded-lg object-cover"
                             />
                           ) : (
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-800 text-xs text-slate-500">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-slate-100 text-xs text-slate-500">
                               No Image
                             </div>
                           )}
@@ -355,7 +355,7 @@ export default function AdminCategoriesPage() {
                         </div>
                       </td>
 
-                      <td className="px-5 py-4 text-slate-400">
+                      <td className="px-5 py-4 text-slate-500">
                         {category.slug}
                       </td>
 

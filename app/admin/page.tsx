@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import AdminSidebar from "@/components/admin-sidebar";
+
+export const instant = false;
 
 type RecentOrder = {
   id: number;
@@ -83,38 +84,37 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white md:flex">
-  <AdminSidebar />
+    <main className="min-h-screen bg-[#f7f9f6] text-slate-900">
   <div className="min-w-0 flex-1">
-      <header className="border-b border-slate-800 bg-slate-900">
+      <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <div>
-            <h1 className="text-2xl font-bold">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-950">
               LocalMart Admin
             </h1>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-slate-500">
               Store Administration Dashboard
             </p>
           </div>
 
-          <span className="rounded-full bg-blue-950 px-4 py-2 text-sm text-blue-300">
-            Super Admin
+          <span className="rounded-full border border-lime-200 bg-lime-50 px-4 py-2 text-sm font-semibold text-lime-800">
+            Store Admin
           </span>
         </div>
       </header>
 
       <div className="mx-auto max-w-7xl px-6 py-10">
         <div className="mb-8">
-          <h2 className="text-3xl font-bold">
+          <h2 className="text-3xl font-extrabold tracking-tight text-slate-950">
             Dashboard Overview
           </h2>
-          <p className="mt-2 text-slate-400">
+          <p className="mt-2 text-slate-500">
             Welcome back, {user.email}
           </p>
         </div>
 
         {error ? (
-          <div className="mb-6 rounded-xl border border-red-800 bg-red-950 p-4 text-red-300">
+          <div className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-4 text-red-700">
             Dashboard data could not be loaded: {error.message}
           </div>
         ) : (
@@ -123,13 +123,13 @@ export default async function AdminDashboardPage() {
               {cards.map((card) => (
                 <div
                   key={card.title}
-                  className="rounded-2xl border border-slate-800 bg-slate-900 p-6"
+                  className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03]"
                 >
-                  <p className="text-sm text-slate-400">
+                  <p className="text-sm font-medium text-slate-500">
                     {card.title}
                   </p>
 
-                  <p className="mt-4 text-3xl font-bold">
+                  <p className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950">
                     {card.value}
                   </p>
 
@@ -140,24 +140,24 @@ export default async function AdminDashboardPage() {
               ))}
             </div>
 
-            <section className="mt-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900">
-              <div className="border-b border-slate-800 px-6 py-5">
-                <h3 className="text-xl font-semibold">
+            <section className="mt-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[0.03]">
+              <div className="border-b border-slate-100 px-6 py-5">
+                <h3 className="text-xl font-bold text-slate-950">
                   Recent Orders
                 </h3>
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-slate-500">
                   Latest 8 customer orders
                 </p>
               </div>
 
               {!stats?.recent_orders?.length ? (
-                <p className="p-8 text-center text-slate-400">
+                <p className="p-8 text-center text-slate-500">
                   No orders found.
                 </p>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className="bg-slate-800/60 text-slate-400">
+                    <thead className="bg-slate-50 text-slate-500">
                       <tr>
                         <th className="px-6 py-4">Order</th>
                         <th className="px-6 py-4">Customer</th>
@@ -171,12 +171,12 @@ export default async function AdminDashboardPage() {
                       {stats.recent_orders.map((order) => (
                         <tr
                           key={order.id}
-                          className="border-t border-slate-800"
+                          className="border-t border-slate-100"
                         >
                           <td className="whitespace-nowrap px-6 py-4 font-medium">
                             {order.order_number}
                           </td>
-                          <td className="whitespace-nowrap px-6 py-4 text-slate-300">
+                          <td className="whitespace-nowrap px-6 py-4 text-slate-600">
                             {order.customer_name}
                           </td>
                           <td className="whitespace-nowrap px-6 py-4">
@@ -185,7 +185,7 @@ export default async function AdminDashboardPage() {
                           <td className="whitespace-nowrap px-6 py-4">
                             {formatStatus(order.status)}
                           </td>
-                          <td className="whitespace-nowrap px-6 py-4 text-slate-300">
+                          <td className="whitespace-nowrap px-6 py-4 text-slate-600">
                             {formatStatus(order.payment_status)}
                           </td>
                         </tr>
@@ -198,14 +198,14 @@ export default async function AdminDashboardPage() {
           </>
         )}
 
-        <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-          <h3 className="text-lg font-semibold">
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03]">
+          <h3 className="text-lg font-bold text-slate-950">
             Administrator Account
           </h3>
-          <p className="mt-3 text-sm text-slate-400">
+          <p className="mt-3 text-sm text-slate-500">
             {user.email}
           </p>
-          <p className="mt-2 text-sm text-green-400">
+          <p className="mt-2 text-sm font-semibold text-lime-700">
             Admin access verified
           </p>
         </section>

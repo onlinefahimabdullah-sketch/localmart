@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import AdminSidebar from "@/components/admin-sidebar";
 
 type Order = {
   id: number;
@@ -78,7 +77,7 @@ function dateFormat(value: string | null) {
 function statusColor(status: string) {
   const colors: Record<string, string> = {
     pending: "bg-yellow-100 text-yellow-800",
-    confirmed: "bg-blue-100 text-blue-800",
+    confirmed: "bg-blue-100 text-lime-800",
     processing: "bg-indigo-100 text-indigo-800",
     shipped: "bg-purple-100 text-purple-800",
     delivered: "bg-green-100 text-green-800",
@@ -89,7 +88,7 @@ function statusColor(status: string) {
     refunded: "bg-orange-100 text-orange-800",
   };
 
-  return colors[status] || "bg-gray-100 text-gray-700";
+  return colors[status] || "bg-[#f7f9f6] text-gray-700";
 }
 
 export default function AdminOrdersPage() {
@@ -106,7 +105,6 @@ export default function AdminOrdersPage() {
   const [message, setMessage] = useState("");
 
   async function loadOrders() {
-    setLoading(true);
     setError("");
 
     const { data, error: ordersError } = await supabase
@@ -144,7 +142,7 @@ export default function AdminOrdersPage() {
   }
 
   useEffect(() => {
-    loadOrders();
+    void Promise.resolve().then(loadOrders);
   }, []);
 
   const filteredOrders = useMemo(() => {
@@ -215,9 +213,8 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 md:flex">
-      <AdminSidebar />
-
+    <div className="min-h-screen bg-[#f7f9f6] md:flex">
+    
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -231,9 +228,9 @@ export default function AdminOrdersPage() {
             </div>
 
             <button
-              onClick={loadOrders}
+              onClick={() => { setLoading(true); void loadOrders(); }}
               disabled={loading}
-              className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 disabled:opacity-50"
+              className="rounded-lg bg-lime-500 px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-lime-400 disabled:opacity-50"
             >
               {loading ? "Loading..." : "Refresh Orders"}
             </button>
@@ -268,7 +265,7 @@ export default function AdminOrdersPage() {
 
             <div className="rounded-xl border border-gray-200 bg-white p-5">
               <p className="text-sm text-gray-500">Processing / Confirmed</p>
-              <p className="mt-2 text-3xl font-bold text-blue-600">
+              <p className="mt-2 text-3xl font-bold text-lime-700">
                 {processingCount}
               </p>
             </div>
@@ -291,13 +288,13 @@ export default function AdminOrdersPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search order number, customer name or phone..."
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-lime-500"
               />
 
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-gray-900"
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-lime-500"
               >
                 <option value="all">All Order Statuses</option>
                 {ORDER_STATUSES.map((status) => (
@@ -416,14 +413,14 @@ export default function AdminOrdersPage() {
                           onClick={() =>
                             setSelectedOrder(isOpen ? null : order.id)
                           }
-                          className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                          className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f7f9f6]"
                         >
                           {isOpen ? "Hide Details" : "View Details"}
                         </button>
                       </div>
 
                       {isOpen && (
-                        <div className="border-t border-gray-200 bg-gray-50 p-5">
+                        <div className="border-t border-gray-200 bg-[#f7f9f6] p-5">
                           <div className="grid gap-6 lg:grid-cols-2">
                             <div>
                               <h3 className="mb-3 font-bold text-gray-900">
@@ -504,7 +501,7 @@ export default function AdminOrdersPage() {
                             ) : (
                               <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
                                 <table className="w-full min-w-[550px] text-left text-sm">
-                                  <thead className="bg-gray-100 text-gray-600">
+                                  <thead className="bg-[#f7f9f6] text-gray-600">
                                     <tr>
                                       <th className="p-3">Product</th>
                                       <th className="p-3">Price</th>

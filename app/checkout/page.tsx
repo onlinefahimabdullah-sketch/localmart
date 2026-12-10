@@ -12,6 +12,7 @@ type OrderResult = {
   subtotal: number;
   delivery_fee: number;
   total: number;
+  email_saved?: boolean | null;
 };
 
 export default function CheckoutPage() {
@@ -21,6 +22,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [orderResult, setOrderResult] = useState<OrderResult | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [requiresLogin, setRequiresLogin] = useState(false);
 
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [settingsError, setSettingsError] = useState(false);
@@ -119,6 +121,14 @@ export default function CheckoutPage() {
     setErrorMessage("");
 
     try {
+      const { data: authData, error: authError } = await supabase.auth.getUser();
+      if (authError || !authData.user) {
+        setRequiresLogin(true);
+        setErrorMessage("Please log in to your LocalMart account before placing an order. This lets you track your order from your account.");
+        return;
+      }
+      setRequiresLogin(false);
+
       const fullAddress =
         form.district.trim() +
         ", " +
@@ -150,8 +160,17 @@ export default function CheckoutPage() {
       }
 
       const result = data as OrderResult;
+      let emailSaved: boolean | null = null;
 
-      setOrderResult(result);
+      if (form.email.trim()) {
+        const { error: emailError } = await supabase.rpc("set_customer_order_email", {
+          p_order_id: result.order_id,
+          p_email: form.email.trim().toLowerCase(),
+        });
+        emailSaved = !emailError;
+      }
+
+      setOrderResult({ ...result, email_saved: emailSaved });
       clearCart();
     } catch (error) {
       const message =
@@ -167,7 +186,7 @@ export default function CheckoutPage() {
 
   if (loading || !settingsLoaded) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50">
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]">
         Loading checkout...
       </main>
     );
@@ -175,14 +194,14 @@ export default function CheckoutPage() {
 
   if (settingsError) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-5 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f9f6] px-5 text-center">
         <h1 className="text-3xl font-black">Unable to Load Store Settings</h1>
         <p className="mt-3 text-slate-500">
           Please refresh the page or try again later.
         </p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-7 rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
+          className="mt-7 rounded-xl bg-lime-500 px-7 py-3 font-bold text-white"
         >
           Refresh Page
         </button>
@@ -192,7 +211,7 @@ export default function CheckoutPage() {
 
   if (maintenanceMode || !storeOpen) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-5 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f9f6] px-5 text-center">
         <div className="text-7xl">{maintenanceMode ? "🛠️" : "🔒"}</div>
 
         <h1 className="mt-6 text-3xl font-black">
@@ -207,7 +226,7 @@ export default function CheckoutPage() {
 
         <Link
           href="/"
-          className="mt-7 rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
+          className="mt-7 rounded-xl bg-lime-500 px-7 py-3 font-bold text-white"
         >
           Back to Home
         </Link>
@@ -217,7 +236,7 @@ export default function CheckoutPage() {
 
   if (orderResult) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-5 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f9f6] px-5 text-center">
         <div className="text-7xl">🎉</div>
 
         <h1 className="mt-6 text-3xl font-black">
@@ -231,7 +250,7 @@ export default function CheckoutPage() {
         <div className="mt-7 w-full max-w-md rounded-2xl bg-white p-6 text-left shadow-sm">
           <div className="flex justify-between border-b pb-4">
             <span className="text-slate-500">Order Number</span>
-            <span className="font-black text-emerald-700">{orderResult.order_number}</span>
+            <span className="font-black text-lime-700">{orderResult.order_number}</span>
           </div>
 
           <div className="mt-4 flex justify-between">
@@ -255,7 +274,7 @@ export default function CheckoutPage() {
 
           <div className="mt-4 flex justify-between border-t pt-4 text-lg font-black">
             <span>Total</span>
-            <span className="text-emerald-700">
+            <span className="text-lime-700">
               ৳{Number(orderResult.total).toLocaleString("en-BD")}
             </span>
           </div>
@@ -264,27 +283,40 @@ export default function CheckoutPage() {
         <p className="mt-5 max-w-md text-sm text-slate-500">
           Your order is currently pending. Online payment methods are not connected to a payment gateway yet.
         </p>
+        {orderResult.email_saved === false && (
+          <p role="status" className="mt-3 max-w-md text-sm text-amber-700">
+            Your order was placed, but the contact email could not be saved. Please contact the store with your order number.
+          </p>
+        )}
 
-        <Link
-          href="/products"
-          className="mt-7 rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
-        >
-          Continue Shopping
-        </Link>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/account/orders"
+            className="rounded-xl bg-lime-500 px-7 py-3 font-bold text-white"
+          >
+            View My Orders
+          </Link>
+          <Link
+            href="/products"
+            className="rounded-xl border border-slate-200 bg-white px-7 py-3 font-bold text-slate-700"
+          >
+            Continue Shopping
+          </Link>
+        </div>
       </main>
     );
   }
 
   if (items.length === 0) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-5 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f9f6] px-5 text-center">
         <h1 className="text-3xl font-black">Your Cart Is Empty</h1>
         <p className="mt-3 text-slate-500">
           Add some products before proceeding to checkout.
         </p>
         <Link
           href="/products"
-          className="mt-7 rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
+          className="mt-7 rounded-xl bg-lime-500 px-7 py-3 font-bold text-white"
         >
           Browse Products
         </Link>
@@ -293,10 +325,10 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-[#f7f9f6] text-slate-900">
       <header className="border-b bg-white px-5 py-5">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="text-2xl font-black text-emerald-700">
+          <Link href="/" className="text-2xl font-black text-lime-700">
             LocalMart<span className="text-amber-500">.</span>
           </Link>
           <Link href="/cart" className="text-sm font-semibold text-slate-600">
@@ -319,17 +351,17 @@ export default function CheckoutPage() {
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
                   <label className="mb-2 block text-sm font-semibold">Full Name *</label>
-                  <input required minLength={2} value={form.name} onChange={(e) => updateField("name", e.target.value)} placeholder="Your full name" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <input required minLength={2} value={form.name} onChange={(e) => updateField("name", e.target.value)} placeholder="Your full name" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
 
                 <div>
                   <label className="mb-2 block text-sm font-semibold">Mobile Number *</label>
-                  <input required type="tel" pattern="01[3-9][0-9]{8}" value={form.phone} onChange={(e) => updateField("phone", e.target.value)} placeholder="01XXXXXXXXX" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <input required type="tel" pattern="01[3-9][0-9]{8}" value={form.phone} onChange={(e) => updateField("phone", e.target.value)} placeholder="01XXXXXXXXX" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
 
                 <div className="md:col-span-2">
                   <label className="mb-2 block text-sm font-semibold">Email Address</label>
-                  <input type="email" value={form.email} onChange={(e) => updateField("email", e.target.value)} placeholder="example@email.com" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <input type="email" value={form.email} onChange={(e) => updateField("email", e.target.value)} placeholder="example@email.com" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
               </div>
             </section>
@@ -340,22 +372,22 @@ export default function CheckoutPage() {
               <div className="grid gap-5 md:grid-cols-2">
                 <div>
                   <label className="mb-2 block text-sm font-semibold">District *</label>
-                  <input required value={form.district} onChange={(e) => updateField("district", e.target.value)} placeholder="Your district" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <input required value={form.district} onChange={(e) => updateField("district", e.target.value)} placeholder="Your district" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
 
                 <div>
                   <label className="mb-2 block text-sm font-semibold">Area / Thana *</label>
-                  <input required value={form.area} onChange={(e) => updateField("area", e.target.value)} placeholder="Your area" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <input required value={form.area} onChange={(e) => updateField("area", e.target.value)} placeholder="Your area" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
 
                 <div className="md:col-span-2">
                   <label className="mb-2 block text-sm font-semibold">Full Address *</label>
-                  <textarea required minLength={8} value={form.address} onChange={(e) => updateField("address", e.target.value)} placeholder="House, road, village and other details" rows={3} className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <textarea required minLength={8} value={form.address} onChange={(e) => updateField("address", e.target.value)} placeholder="House, road, village and other details" rows={3} className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
 
                 <div className="md:col-span-2">
                   <label className="mb-2 block text-sm font-semibold">Order Note (Optional)</label>
-                  <textarea value={form.note} onChange={(e) => updateField("note", e.target.value)} placeholder="Any special delivery instructions?" rows={2} className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+                  <textarea value={form.note} onChange={(e) => updateField("note", e.target.value)} placeholder="Any special delivery instructions?" rows={2} className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
                 </div>
               </div>
             </section>
@@ -365,13 +397,13 @@ export default function CheckoutPage() {
 
               <div className="space-y-3">
                 {[
-                  { id: "cod", label: "Cash on Delivery", description: "Pay when your order arrives" },
-                  { id: "bkash", label: "bKash", description: "Mobile financial service" },
-                  { id: "nagad", label: "Nagad", description: "Mobile financial service" },
-                  { id: "rocket", label: "Rocket", description: "Mobile financial service" },
+                  { id: "cod", label: "Cash on Delivery", description: "Pay when your order arrives", enabled: true },
+                  { id: "bkash", label: "bKash", description: "Online payment setup is pending", enabled: false },
+                  { id: "nagad", label: "Nagad", description: "Online payment setup is pending", enabled: false },
+                  { id: "rocket", label: "Rocket", description: "Online payment setup is pending", enabled: false },
                 ].map((method) => (
-                  <label key={method.id} className="flex cursor-pointer items-center gap-3 rounded-xl border p-4 hover:border-emerald-600">
-                    <input type="radio" name="payment" value={method.id} checked={payment === method.id} onChange={() => setPayment(method.id)} />
+                  <label key={method.id} className={`flex items-center gap-3 rounded-xl border p-4 ${method.enabled ? "cursor-pointer hover:border-lime-500" : "cursor-not-allowed bg-[#f7f9f6] opacity-60"}`}>
+                    <input type="radio" name="payment" value={method.id} checked={payment === method.id} disabled={!method.enabled} onChange={() => setPayment(method.id)} />
                     <div>
                       <p className="font-bold">{method.label}</p>
                       <p className="text-sm text-slate-500">{method.description}</p>
@@ -413,27 +445,35 @@ export default function CheckoutPage() {
               </div>
 
               {deliveryCharge > 0 && (
-                <p className="text-xs text-emerald-700">
+                <p className="text-xs text-lime-700">
                   ৳{freeDeliveryMinimum.toLocaleString("en-BD")} বা তার বেশি অর্ডারে ডেলিভারি ফ্রি।
                 </p>
               )}
 
               <div className="flex justify-between border-t pt-4 text-lg font-black">
                 <span>Total</span>
-                <span className="text-emerald-700">৳{total.toLocaleString("en-BD")}</span>
+                <span className="text-lime-700">৳{total.toLocaleString("en-BD")}</span>
               </div>
             </div>
 
             {errorMessage && (
-              <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div role="alert" className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
                 {errorMessage}
+                {requiresLogin && (
+                  <Link
+                    href="/account/login?next=/checkout"
+                    className="mt-3 inline-block font-bold text-lime-800 underline"
+                  >
+                    Log in to continue checkout
+                  </Link>
+                )}
               </div>
             )}
 
             <button
               type="submit"
               disabled={submitting}
-              className="mt-7 w-full rounded-xl bg-emerald-700 px-5 py-4 font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-7 w-full rounded-xl bg-lime-500 px-5 py-4 font-bold text-white hover:bg-lime-600 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Processing Order..." : "Place Order"}
             </button>

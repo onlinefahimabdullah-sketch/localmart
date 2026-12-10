@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useCart } from "@/lib/cart-context";
+import { createClient } from "@/lib/supabase/client";
 
 type Product = {
   id: number;
@@ -30,6 +31,8 @@ export default function ProductDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [added, setAdded] = useState(false);
+  const [wishlistMessage, setWishlistMessage] = useState("");
+  const [wishlistBusy, setWishlistBusy] = useState(false);
 
   useEffect(() => {
     async function loadProduct() {
@@ -88,7 +91,7 @@ export default function ProductDetailsPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-slate-50">
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]">
         <p className="text-lg font-semibold text-slate-600">
           Loading product...
         </p>
@@ -98,14 +101,14 @@ export default function ProductDetailsPage() {
 
   if (error || !product) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-5">
+      <main className="flex min-h-screen flex-col items-center justify-center bg-[#f7f9f6] px-5">
         <h1 className="text-3xl font-black">Product Not Found</h1>
         <p className="mt-3 text-center text-red-600">
           {error || "This product does not exist or is unavailable."}
         </p>
         <Link
           href="/products"
-          className="mt-5 font-semibold text-emerald-700"
+          className="mt-5 font-semibold text-lime-700"
         >
           ← Back to Products
         </Link>
@@ -113,14 +116,42 @@ export default function ProductDetailsPage() {
     );
   }
 
+  const selectedProductId = product.id;
+
+  async function addToWishlist() {
+    setWishlistMessage("");
+    setWishlistBusy(true);
+    const client = createClient();
+    const { data: authData, error: authError } = await client.auth.getUser();
+
+    if (authError || !authData.user) {
+      setWishlistBusy(false);
+      setWishlistMessage("Please log in to save products to your wishlist.");
+      return;
+    }
+
+    const { error: insertError } = await client
+      .from("wishlist")
+      .insert({ user_id: authData.user.id, product_id: selectedProductId });
+
+    setWishlistBusy(false);
+    if (insertError?.code === "23505") {
+      setWishlistMessage("This product is already in your wishlist.");
+    } else if (insertError) {
+      setWishlistMessage("Could not save this product. Please try again.");
+    } else {
+      setWishlistMessage("Added to your wishlist.");
+    }
+  }
+
   const imageUrl = product.image_url || product.image;
   const inStock = product.stock_quantity > 0;
 
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
+    <main className="min-h-screen bg-[#f7f9f6] text-slate-900">
       <header className="border-b bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
-          <Link href="/" className="text-2xl font-black text-emerald-700">
+          <Link href="/" className="text-2xl font-black text-lime-700">
             LocalMart<span className="text-amber-500">.</span>
           </Link>
 
@@ -152,7 +183,7 @@ export default function ProductDetailsPage() {
           </div>
 
           <div className="flex flex-col justify-center">
-            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-emerald-700">
+            <p className="mb-3 text-sm font-bold uppercase tracking-widest text-lime-700">
               {category}
             </p>
 
@@ -161,7 +192,7 @@ export default function ProductDetailsPage() {
             </h1>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <span className="text-3xl font-black text-emerald-700">
+              <span className="text-3xl font-black text-lime-700">
                 ৳{Number(product.price).toLocaleString("en-US")}
               </span>
 
@@ -179,7 +210,7 @@ export default function ProductDetailsPage() {
 
             <p
               className={`mt-6 font-semibold ${
-                inStock ? "text-emerald-700" : "text-red-600"
+                inStock ? "text-lime-700" : "text-red-600"
               }`}
             >
               {inStock
@@ -223,6 +254,18 @@ export default function ProductDetailsPage() {
                   </div>
                 </div>
 
+            <button
+              type="button"
+              onClick={addToWishlist}
+              disabled={wishlistBusy}
+              className="mt-3 rounded-xl border border-lime-200 px-7 py-3 font-semibold text-lime-800 transition hover:bg-lime-50 disabled:opacity-60"
+            >
+              {wishlistBusy ? "Saving..." : "♡ Add to Wishlist"}
+            </button>
+            {wishlistMessage && (
+              <p role="status" className="mt-3 text-sm font-medium text-lime-700">{wishlistMessage}</p>
+            )}
+
                 <button
   onClick={() => {
     addToCart(
@@ -238,14 +281,14 @@ export default function ProductDetailsPage() {
 
     setAdded(true);
   }}
-  className="mt-7 rounded-xl bg-emerald-700 px-7 py-4 font-bold text-white transition hover:bg-emerald-800"
+  className="mt-7 rounded-xl bg-lime-500 px-7 py-4 font-bold text-white transition hover:bg-lime-600"
 >
   Add to Cart — ৳
   {(Number(product.price) * quantity).toLocaleString("en-US")}
 </button>
 
                 {added && (
-  <div className="mt-4 rounded-xl bg-emerald-50 p-4 font-semibold text-emerald-800">
+  <div className="mt-4 rounded-xl bg-lime-50 p-4 font-semibold text-lime-800">
     Product added to cart successfully!
     <Link
       href="/cart"
