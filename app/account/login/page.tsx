@@ -46,7 +46,12 @@ export default function LoginPage() {
         : "Email or password is incorrect.");
       return;
     }
-    router.replace("/account/dashboard");
+    const requestedNext = new URLSearchParams(window.location.search).get("next");
+    const nextPath =
+      requestedNext && requestedNext.startsWith("/") && !requestedNext.startsWith("//")
+        ? requestedNext
+        : "/account/dashboard";
+    router.replace(nextPath);
     router.refresh();
   }
 
