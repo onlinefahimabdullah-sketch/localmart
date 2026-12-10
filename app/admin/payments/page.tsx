@@ -204,7 +204,7 @@ export default function AdminPaymentsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Order number, customer, phone বা Transaction ID খুঁজো..."
-            className="w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-blue-500"
+            className="w-full rounded-xl border bg-white px-4 py-3 outline-none focus:border-lime-500"
           />
 
           <select
@@ -222,7 +222,7 @@ export default function AdminPaymentsPage() {
 
           <button
             onClick={() => { setLoading(true); void loadData(); }}
-            className="rounded-xl bg-gray-900 px-5 py-3 font-medium text-white"
+            className="rounded-xl bg-gray-900 px-5 py-3 font-medium text-slate-900"
           >
             Refresh
           </button>
