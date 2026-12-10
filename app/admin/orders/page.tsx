@@ -106,7 +106,6 @@ export default function AdminOrdersPage() {
   const [message, setMessage] = useState("");
 
   async function loadOrders() {
-    setLoading(true);
     setError("");
 
     const { data, error: ordersError } = await supabase
@@ -144,7 +143,7 @@ export default function AdminOrdersPage() {
   }
 
   useEffect(() => {
-    loadOrders();
+    void Promise.resolve().then(loadOrders);
   }, []);
 
   const filteredOrders = useMemo(() => {
@@ -231,7 +230,7 @@ export default function AdminOrdersPage() {
             </div>
 
             <button
-              onClick={loadOrders}
+              onClick={() => { setLoading(true); void loadOrders(); }}
               disabled={loading}
               className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-gray-700 disabled:opacity-50"
             >
