@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import { useCart } from "@/lib/cart-context";
+import { createClient } from "@/lib/supabase/client";
 
 type Category = {
   id: number;
@@ -33,6 +34,8 @@ export default function ProductsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
+  const [wishlistBusyId, setWishlistBusyId] = useState<number | null>(null);
+  const [wishlistMessage, setWishlistMessage] = useState("");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -109,6 +112,25 @@ export default function ProductsPage() {
 
     return result;
   }, [products, search, selectedCategory, sort]);
+
+  async function handleAddToWishlist(product: Product) {
+    setWishlistMessage("");
+    setWishlistBusyId(product.id);
+    const client = createClient();
+    const { data, error: authError } = await client.auth.getUser();
+    if (authError || !data.user) {
+      setWishlistBusyId(null);
+      window.location.href = `/account/login?next=${encodeURIComponent("/account/wishlist")}`;
+      return;
+    }
+    const { error: insertError } = await client
+      .from("wishlist")
+      .insert({ user_id: data.user.id, product_id: product.id });
+    setWishlistBusyId(null);
+    if (insertError?.code === "23505") setWishlistMessage("পণ্যটি আগে থেকেই Wishlist-এ আছে।");
+    else if (insertError) setWishlistMessage("Wishlist-এ যোগ করা যায়নি। আবার চেষ্টা করুন।");
+    else setWishlistMessage(`${product.name} Wishlist-এ যোগ হয়েছে।`);
+  }
 
   function handleAddToCart(product: Product) {
     if (product.stock_quantity <= 0) return;
@@ -211,12 +233,25 @@ export default function ProductsPage() {
               মোট {filteredProducts.length}টি পণ্য পাওয়া গেছে
             </p>
 
+            {wishlistMessage && (
+              <p role="status" className="mb-4 rounded-xl bg-lime-50 p-3 text-sm font-medium text-lime-800">{wishlistMessage}</p>
+            )}
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {filteredProducts.map((product) => (
                 <div
                   key={product.id}
-                  className="group overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:-translate-y-1 hover:shadow-lg"
+                  className="group relative overflow-hidden rounded-2xl border border-gray-100 bg-white transition hover:-translate-y-1 hover:shadow-lg"
                 >
+                  <button
+                    type="button"
+                    aria-label={`${product.name} Wishlist-এ যোগ করুন`}
+                    title="Wishlist-এ যোগ করুন"
+                    disabled={wishlistBusyId === product.id}
+                    onClick={() => handleAddToWishlist(product)}
+                    className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white/95 text-2xl text-rose-600 shadow-sm transition hover:scale-110 hover:bg-rose-50 disabled:opacity-50"
+                  >
+                    {wishlistBusyId === product.id ? "…" : "♡"}
+                  </button>
                   <Link
                     href={"/products/" + product.id}
                     className="block"
