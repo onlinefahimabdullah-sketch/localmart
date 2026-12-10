@@ -19,7 +19,10 @@ export default function LoginPage() {
       setMessage("Email verified successfully. You can now log in.");
     }
     if (params.get("error") === "auth_callback") {
-      setError("Email verification link is invalid or expired. Please try again.");
+      setError("Email verification or password reset link is invalid or expired. Please try again.");
+    }
+    if (params.get("password_reset") === "1") {
+      setMessage("Your password has been updated. Please log in with your new password.");
     }
   }, []);
   const [loading, setLoading] = useState(false);
