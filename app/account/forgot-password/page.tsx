@@ -35,27 +35,27 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 py-12">
+    <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6] px-5 py-12">
       <div className="w-full max-w-md rounded-3xl bg-white p-8 shadow-lg md:p-10">
-        <Link href="/" className="text-2xl font-black text-emerald-700">LocalMart<span className="text-amber-500">.</span></Link>
+        <Link href="/" className="text-2xl font-black text-lime-700">LocalMart<span className="text-amber-500">.</span></Link>
         <h1 className="mt-9 text-3xl font-black">Forgot Password?</h1>
         <p className="mt-2 text-slate-500">Enter your account email and we will send you a secure password reset link.</p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label htmlFor="reset-email" className="mb-2 block text-sm font-semibold">Email Address</label>
-            <input id="reset-email" required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="example@email.com" className="w-full rounded-xl border p-3 outline-none focus:border-emerald-600" />
+            <input id="reset-email" required type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="example@email.com" className="w-full rounded-xl border p-3 outline-none focus:border-lime-500" />
           </div>
 
           {error && <p role="alert" className="rounded-xl bg-red-50 p-4 text-sm font-semibold text-red-700">{error}</p>}
-          {message && <p role="status" className="rounded-xl bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">{message}</p>}
+          {message && <p role="status" className="rounded-xl bg-lime-50 p-4 text-sm font-semibold text-lime-800">{message}</p>}
 
-          <button type="submit" disabled={loading} className="w-full rounded-xl bg-emerald-700 py-4 font-bold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60">
+          <button type="submit" disabled={loading} className="w-full rounded-xl bg-lime-500 py-4 font-bold text-white hover:bg-lime-600 disabled:cursor-not-allowed disabled:opacity-60">
             {loading ? "Sending Link..." : "Send Reset Link"}
           </button>
         </form>
 
-        <Link href="/account/login" className="mt-7 block text-center text-sm font-semibold text-emerald-700">← Back to Login</Link>
+        <Link href="/account/login" className="mt-7 block text-center text-sm font-semibold text-lime-700">← Back to Login</Link>
       </div>
     </main>
   );
