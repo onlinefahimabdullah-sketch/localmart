@@ -95,7 +95,7 @@ export default async function AdminDashboardPage() {
             </p>
           </div>
 
-          <span className="rounded-full bg-blue-950 px-4 py-2 text-sm text-blue-300">
+          <span className="rounded-full bg-lime-400/10 px-4 py-2 text-sm text-lime-300">
             Store Admin
           </span>
         </div>
