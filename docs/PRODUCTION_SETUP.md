@@ -47,7 +47,7 @@ The existing product image bucket is named `product-image` (singular). Keep it p
 
 ## 5. Administrator access
 
-The first administrator must already have a matching active row in `public.admin_users` with role `admin` or `super_admin`. Do not expose an open public admin-registration page. Verify admin login, dashboard, and each protected data operation with a non-admin customer account as a negative test.
+The first administrator must already have a matching active row in `public.admin_users` with role `admin` or `super_admin`. Do not expose an open public admin-registration page. The Next.js proxy checks the authenticated user and `public.is_store_admin()` before allowing access to `/admin/*` routes (except the public `/admin/login` page). Database RLS and the security-definer admin functions remain the final data/action authorization layer. Verify admin login, dashboard, every protected operation, and denial of all admin routes/actions with a non-admin customer account.
 
 ## 6. Payments and delivery
 
