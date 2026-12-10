@@ -208,7 +208,7 @@ export default function InventoryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 text-gray-900 md:p-8">
+    <div className="min-h-screen bg-[#f7f9f6] p-4 text-gray-900 md:p-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -230,7 +230,7 @@ export default function InventoryPage() {
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+          <div className="mb-5 rounded-xl border border-lime-200 bg-lime-50 p-4 text-sm text-lime-800">
             {message}
           </div>
         )}
@@ -393,7 +393,7 @@ export default function InventoryPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[650px] text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600">
+                <thead className="bg-[#f7f9f6] text-gray-600">
                   <tr>
                     <th className="p-4">Product</th>
                     <th className="p-4">SKU</th>
@@ -459,7 +459,7 @@ export default function InventoryPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[750px] text-left text-sm">
-                <thead className="bg-gray-100 text-gray-600">
+                <thead className="bg-[#f7f9f6] text-gray-600">
                   <tr>
                     <th className="p-4">Product</th>
                     <th className="p-4">Type</th>
