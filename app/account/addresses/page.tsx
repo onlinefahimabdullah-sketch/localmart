@@ -156,6 +156,17 @@ export default function AddressesPage() {
       return;
     }
 
+    const { error: clearError } = await supabase
+      .from("addresses")
+      .update({ is_default: false })
+      .eq("user_id", authData.user.id);
+
+    if (clearError) {
+      setBusyId(null);
+      setError("Could not update your default address.");
+      return;
+    }
+
     const { error: updateError } = await supabase
       .from("addresses")
       .update({ is_default: true })
@@ -164,7 +175,8 @@ export default function AddressesPage() {
 
     setBusyId(null);
     if (updateError) {
-      setError("Could not update your default address.");
+      setError("Could not set the selected address as default.");
+      await loadAddresses();
       return;
     }
     setMessage("Default address updated.");
