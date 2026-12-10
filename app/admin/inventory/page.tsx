@@ -42,7 +42,6 @@ export default function InventoryPage() {
   const [note, setNote] = useState("");
 
   async function loadData() {
-    setLoading(true);
 
     const [productResult, historyResult, settingsResult] =
       await Promise.all([
@@ -98,7 +97,7 @@ export default function InventoryPage() {
   }
 
   useEffect(() => {
-    loadData();
+    void Promise.resolve().then(loadData);
   }, []);
 
   const totalStock = products.reduce(
@@ -222,7 +221,7 @@ export default function InventoryPage() {
           </div>
 
           <button
-            onClick={loadData}
+            onClick={() => { setLoading(true); void loadData(); }}
             disabled={loading}
             className="rounded-xl bg-gray-900 px-5 py-3 text-white disabled:opacity-50"
           >
