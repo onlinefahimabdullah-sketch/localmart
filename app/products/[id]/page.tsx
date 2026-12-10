@@ -116,6 +116,8 @@ export default function ProductDetailsPage() {
     );
   }
 
+  const selectedProductId = product.id;
+
   async function addToWishlist() {
     setWishlistMessage("");
     setWishlistBusy(true);
@@ -130,7 +132,7 @@ export default function ProductDetailsPage() {
 
     const { error: insertError } = await client
       .from("wishlist")
-      .insert({ user_id: authData.user.id, product_id: product.id });
+      .insert({ user_id: authData.user.id, product_id: selectedProductId });
 
     setWishlistBusy(false);
     if (insertError?.code === "23505") {
