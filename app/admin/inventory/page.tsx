@@ -179,13 +179,15 @@ export default function InventoryPage() {
 
     setSaving(true);
 
-    const { error: updateError } = await supabase
-      .from("products")
-      .update({
-        stock_quantity: newStock,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", productId);
+    const { error: updateError } = await supabase.rpc(
+      "admin_adjust_product_stock",
+      {
+        p_product_id: productId,
+        p_change_type: changeType,
+        p_quantity: amount,
+        p_note: note.trim() || null,
+      }
+    );
 
     if (updateError) {
       setMessage("Stock Update হয়নি: " + updateError.message);
@@ -193,28 +195,7 @@ export default function InventoryPage() {
       return;
     }
 
-    const { data: authData } = await supabase.auth.getUser();
-
-    const { error: historyError } = await supabase
-      .from("inventory_history")
-      .insert({
-        product_id: productId,
-        change_type: changeType,
-        quantity: amount,
-        previous_stock: previousStock,
-        new_stock: newStock,
-        note: note.trim() || null,
-        created_by: authData.user?.id || null,
-      });
-
-    if (historyError) {
-      setMessage(
-        "Stock Update হয়েছে, কিন্তু History Save হয়নি: " +
-          historyError.message
-      );
-    } else {
-      setMessage("Stock সফলভাবে Update হয়েছে!");
-    }
+    setMessage("Stock এবং Inventory History সফলভাবে Update হয়েছে!");
 
     setQuantity("1");
     setNote("");
