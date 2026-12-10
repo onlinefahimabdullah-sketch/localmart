@@ -33,7 +33,8 @@ export default async function Home() {
   const setting = (key: string, fallback = "") =>
     settings?.find((item) => item.setting_key === key)?.setting_value || fallback;
 
-  const storeCategories = (databaseCategories || []).map((category) => {
+  const categoryRows = (databaseCategories || []) as Array<{ name: string; slug: string | null }>;
+  const storeCategories = categoryRows.map((category) => {
     const design = categoryDesign.find((item) =>
       item.name.toLowerCase() === category.name.trim().toLowerCase() ||
       item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-") === category.slug?.trim().toLowerCase()
