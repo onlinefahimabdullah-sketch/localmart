@@ -198,7 +198,7 @@ export default async function AdminDashboardPage() {
           </>
         )}
 
-        <section className="mt-8 rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm shadow-slate-900/[0.03]">
           <h3 className="text-lg font-bold text-slate-950">
             Administrator Account
           </h3>
