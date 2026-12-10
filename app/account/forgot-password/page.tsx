@@ -26,7 +26,8 @@ export default function ForgotPasswordPage() {
 
     setLoading(false);
     if (resetError) {
-      setError("We couldn't send the reset email. Please try again later.");
+      console.error("Password reset email error:", resetError);
+      setError(resetError.message || "We couldn't send the reset email. Please try again later.");
       return;
     }
 
