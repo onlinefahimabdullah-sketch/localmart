@@ -170,7 +170,7 @@ export default function AdminSettingsPage() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-blue-500";
+    "w-full rounded-xl border border-gray-300 bg-white px-4 py-3 outline-none focus:border-lime-500";
 
   if (loading) {
     return (
@@ -278,7 +278,7 @@ export default function AdminSettingsPage() {
                 </p>
 
                 {uploading && (
-                  <p className="mt-3 text-sm font-medium text-blue-600">
+                  <p className="mt-3 text-sm font-medium text-lime-700">
                     Logo Upload হচ্ছে...
                   </p>
                 )}
@@ -423,7 +423,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving || uploading}
-            className="w-full rounded-xl bg-blue-600 px-6 py-4 font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
+            className="w-full rounded-xl bg-lime-500 px-6 py-4 font-semibold text-slate-900 hover:bg-blue-700 disabled:opacity-50"
           >
             {saving ? "Saving..." : "Save All Settings"}
           </button>
