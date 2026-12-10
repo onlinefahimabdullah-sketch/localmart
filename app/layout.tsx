@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Noto_Sans_Bengali } from "next/font/google";
 import "./globals.css";
 import { CartProvider } from "@/lib/cart-context";
 import { StoreAvailability } from "@/components/store-availability";
+import { StoreChrome } from "@/components/store-chrome";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -55,7 +56,10 @@ export default function RootLayout({
               </main>
             }
           >
-            <StoreAvailability>{children}</StoreAvailability>
+            <StoreAvailability>
+              <StoreChrome />
+              {children}
+            </StoreAvailability>
           </Suspense>
         </CartProvider>
       </body>
