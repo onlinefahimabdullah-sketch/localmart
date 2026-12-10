@@ -1,5 +1,5 @@
 -- Lock down public execution on privileged functions.
--- Keep checkout available to guest and authenticated customers.
+-- Customer checkout requires an authenticated account so orders are linked to order history.
 REVOKE EXECUTE ON FUNCTION public.get_admin_dashboard_stats()
 FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_admin_dashboard_stats()
@@ -15,7 +15,10 @@ TO authenticated;
 REVOKE EXECUTE ON FUNCTION public.handle_new_user()
 FROM PUBLIC, anon, authenticated;
 
--- Explicitly preserve guest checkout and signed-in checkout.
+-- Only signed-in customers can create orders through the application.
+REVOKE EXECUTE ON FUNCTION public.create_customer_order(
+  text, text, text, text, text, jsonb
+) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.create_customer_order(
   text, text, text, text, text, jsonb
-) TO anon, authenticated;
+) TO authenticated;
