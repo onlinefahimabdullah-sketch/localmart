@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import AdminSidebar from "@/components/admin-sidebar";
 
 type RecentOrder = {
   id: number;
@@ -84,7 +83,6 @@ export default async function AdminDashboardPage() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white md:flex">
-  <AdminSidebar />
   <div className="min-w-0 flex-1">
       <header className="border-b border-slate-800 bg-slate-900">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
