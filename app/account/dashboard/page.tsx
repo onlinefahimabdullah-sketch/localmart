@@ -87,22 +87,22 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-gray-50">
+      <main className="flex min-h-screen items-center justify-center bg-[#f7f9f6]">
         <p className="text-gray-500">Loading your dashboard...</p>
       </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6">
+    <main className="min-h-screen bg-[#f7f9f6] px-4 py-8 sm:px-6">
       <div className="mx-auto max-w-6xl">
 
         <div className="mb-8 rounded-2xl bg-gradient-to-r from-emerald-800 to-lime-600 p-7 text-white shadow-sm">
-          <p className="text-sm text-emerald-100">Customer Dashboard</p>
+          <p className="text-sm text-lime-100">Customer Dashboard</p>
           <h1 className="mt-2 text-3xl font-bold">
             Welcome, {profile?.full_name || "Customer"}!
           </h1>
-          <p className="mt-2 text-sm text-emerald-100">
+          <p className="mt-2 text-sm text-lime-100">
             Manage your account and track your orders.
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function DashboardPage() {
 
           <div className="rounded-xl bg-white p-6 shadow-sm">
             <p className="text-sm text-gray-500">Delivered Orders</p>
-            <h2 className="mt-2 text-3xl font-bold text-emerald-600">
+            <h2 className="mt-2 text-3xl font-bold text-lime-700">
               {deliveredOrders}
             </h2>
             <p className="mt-1 text-sm text-gray-400">Successfully delivered</p>
@@ -146,7 +146,7 @@ export default function DashboardPage() {
             </h2>
             <Link
               href="/account/orders"
-              className="text-sm font-semibold text-emerald-700 hover:underline"
+              className="text-sm font-semibold text-lime-700 hover:underline"
             >
               View All →
             </Link>
@@ -163,7 +163,7 @@ export default function DashboardPage() {
               </p>
               <Link
                 href="/products"
-                className="mt-4 inline-block rounded-lg bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+                className="mt-4 inline-block rounded-lg bg-lime-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-lime-600"
               >
                 Start Shopping
               </Link>
@@ -192,7 +192,7 @@ export default function DashboardPage() {
                         ৳{Number(order.total).toLocaleString("en-BD")}
                       </td>
                       <td className="py-4 pr-4">
-                        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                        <span className="rounded-full bg-lime-50 px-3 py-1 text-xs font-semibold text-lime-800">
                           {formatStatus(order.status)}
                         </span>
                       </td>
@@ -264,7 +264,7 @@ export default function DashboardPage() {
         <div className="mt-8">
           <Link
             href="/"
-            className="text-sm font-semibold text-emerald-700 hover:underline"
+            className="text-sm font-semibold text-lime-700 hover:underline"
           >
             ← Back to Home
           </Link>
