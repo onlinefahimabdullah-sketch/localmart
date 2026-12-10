@@ -133,7 +133,7 @@ export default function CartPage() {
             </h2>
 
             <p className="mt-3 text-gray-500">
-              Looks like you haven't added anything to your cart yet.
+              Looks like you have not added anything to your cart yet.
             </p>
 
             <Link
