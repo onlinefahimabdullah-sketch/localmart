@@ -11,6 +11,7 @@ type WishlistProduct = {
   price: number;
   compare_price: number | null;
   image_url: string | null;
+  image: string | null;
   stock_quantity: number;
 };
 
@@ -58,7 +59,7 @@ export default function WishlistPage() {
       const productIds = rows.map((row) => row.product_id);
       const { data: productData, error: productError } = await supabase
         .from("products")
-        .select("id, name, slug, price, compare_price, image_url, stock_quantity")
+        .select("id, name, slug, price, compare_price, image_url, image, stock_quantity")
         .in("id", productIds);
 
       if (productError) {
@@ -139,11 +140,11 @@ export default function WishlistPage() {
 
               return (
                 <article key={entry.id} className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-                  <Link href={`/products/${product.slug}`} className="block">
+                  <Link href={`/products/${product.id}`} className="block">
                     <div className="flex h-52 items-center justify-center bg-slate-100">
-                      {product.image_url ? (
+                      {(product.image_url || product.image) ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={product.image_url} alt={product.name} className="h-full w-full object-contain" />
+                        <img src={product.image_url || product.image || ""} alt={product.name} className="h-full w-full object-contain" />
                       ) : <span className="text-5xl">🛍️</span>}
                     </div>
                     <div className="p-5">
