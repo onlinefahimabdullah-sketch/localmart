@@ -79,7 +79,7 @@ export default async function Home() {
         </div>
         <div className="mx-auto flex max-w-[1440px] items-center gap-7 overflow-x-auto px-4 pb-3 text-xs font-semibold text-slate-500 sm:px-7 lg:px-10">
           <Link href="/products" className="whitespace-nowrap text-slate-900 hover:text-lime-700">Shop all</Link>
-          {categories.slice(0, 6).map((category) => <Link href="/products" key={category.name} className="whitespace-nowrap hover:text-lime-700">{category.name}</Link>)}
+          {categories.slice(0, 6).map((category) => <Link href={`/products?category=${encodeURIComponent(category.name)}`} key={category.name} className="whitespace-nowrap hover:text-lime-700">{category.name}</Link>)}
           <Link href="/products" className="whitespace-nowrap text-lime-700">Special offers ↗</Link>
         </div>
       </header>
