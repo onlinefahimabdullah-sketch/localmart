@@ -289,12 +289,20 @@ export default function CheckoutPage() {
           </p>
         )}
 
-        <Link
-          href="/products"
-          className="mt-7 rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
-        >
-          Continue Shopping
-        </Link>
+        <div className="mt-7 flex flex-wrap justify-center gap-3">
+          <Link
+            href="/account/orders"
+            className="rounded-xl bg-emerald-700 px-7 py-3 font-bold text-white"
+          >
+            View My Orders
+          </Link>
+          <Link
+            href="/products"
+            className="rounded-xl border border-slate-200 bg-white px-7 py-3 font-bold text-slate-700"
+          >
+            Continue Shopping
+          </Link>
+        </div>
       </main>
     );
   }
