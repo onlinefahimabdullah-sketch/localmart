@@ -181,7 +181,7 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 text-gray-900 md:p-8">
+    <div className="min-h-screen bg-[#f7f9f6] p-4 text-gray-900 md:p-8">
       <div className="mx-auto max-w-4xl">
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Store Settings</h1>
@@ -191,7 +191,7 @@ export default function AdminSettingsPage() {
         </div>
 
         {message && (
-          <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800">
+          <div className="mb-5 rounded-xl border border-lime-200 bg-lime-50 p-4 text-sm text-lime-800">
             {message}
           </div>
         )}
@@ -242,7 +242,7 @@ export default function AdminSettingsPage() {
                 </label>
 
                 {settings.logo_url && (
-                  <div className="mb-4 rounded-xl border bg-gray-50 p-4">
+                  <div className="mb-4 rounded-xl border bg-[#f7f9f6] p-4">
                     <p className="mb-3 text-xs font-semibold text-gray-500">
                       Current Logo Preview
                     </p>
