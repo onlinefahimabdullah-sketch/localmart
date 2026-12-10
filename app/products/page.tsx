@@ -86,7 +86,7 @@ export default function ProductsPage() {
             category.slug?.trim().toLowerCase() === normalized ||
             category.name?.trim().toLowerCase() === normalized
           );
-          if (match) setSelectedCategory(String(match.id));
+          setSelectedCategory(match ? String(match.id) : "__not_found__");
         }
       }
 
@@ -209,6 +209,7 @@ export default function ProductsPage() {
             className="rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none"
           >
             <option value="all">সব ক্যাটাগরি</option>
+            {selectedCategory === "__not_found__" && <option value="__not_found__">ক্যাটাগরি পাওয়া যায়নি</option>}
             {categories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
@@ -237,7 +238,7 @@ export default function ProductsPage() {
           </div>
         ) : filteredProducts.length === 0 ? (
           <div className="rounded-xl bg-white py-20 text-center text-gray-500">
-            কোনো পণ্য পাওয়া যায়নি।
+            {selectedCategory === "__not_found__" ? "এই ক্যাটাগরিটি পাওয়া যায়নি।" : "কোনো পণ্য পাওয়া যায়নি।"}
           </div>
         ) : (
           <>
