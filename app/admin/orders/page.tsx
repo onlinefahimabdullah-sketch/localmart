@@ -77,7 +77,7 @@ function dateFormat(value: string | null) {
 function statusColor(status: string) {
   const colors: Record<string, string> = {
     pending: "bg-yellow-100 text-yellow-800",
-    confirmed: "bg-blue-100 text-blue-800",
+    confirmed: "bg-blue-100 text-lime-800",
     processing: "bg-indigo-100 text-indigo-800",
     shipped: "bg-purple-100 text-purple-800",
     delivered: "bg-green-100 text-green-800",
@@ -88,7 +88,7 @@ function statusColor(status: string) {
     refunded: "bg-orange-100 text-orange-800",
   };
 
-  return colors[status] || "bg-gray-100 text-gray-700";
+  return colors[status] || "bg-[#f7f9f6] text-gray-700";
 }
 
 export default function AdminOrdersPage() {
@@ -213,7 +213,7 @@ export default function AdminOrdersPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-100 md:flex">
+    <div className="min-h-screen bg-[#f7f9f6] md:flex">
     
       <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
         <div className="mx-auto max-w-7xl">
@@ -413,14 +413,14 @@ export default function AdminOrdersPage() {
                           onClick={() =>
                             setSelectedOrder(isOpen ? null : order.id)
                           }
-                          className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-100"
+                          className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-[#f7f9f6]"
                         >
                           {isOpen ? "Hide Details" : "View Details"}
                         </button>
                       </div>
 
                       {isOpen && (
-                        <div className="border-t border-gray-200 bg-gray-50 p-5">
+                        <div className="border-t border-gray-200 bg-[#f7f9f6] p-5">
                           <div className="grid gap-6 lg:grid-cols-2">
                             <div>
                               <h3 className="mb-3 font-bold text-gray-900">
@@ -501,7 +501,7 @@ export default function AdminOrdersPage() {
                             ) : (
                               <div className="overflow-x-auto rounded-lg border border-gray-200 bg-white">
                                 <table className="w-full min-w-[550px] text-left text-sm">
-                                  <thead className="bg-gray-100 text-gray-600">
+                                  <thead className="bg-[#f7f9f6] text-gray-600">
                                     <tr>
                                       <th className="p-3">Product</th>
                                       <th className="p-3">Price</th>
