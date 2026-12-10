@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { useCart } from "@/lib/cart-context";
 import { createClient } from "@/lib/supabase/client";
@@ -25,6 +26,7 @@ type Product = {
 
 export default function ProductsPage() {
   const { addToCart } = useCart();
+  const router = useRouter();
 
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -38,12 +40,11 @@ export default function ProductsPage() {
   const [wishlistMessage, setWishlistMessage] = useState("");
 
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const initialSearch = params.get("search");
-
-    if (initialSearch) {
-      setSearch(initialSearch);
-    }
+    void Promise.resolve().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      const initialSearch = params.get("search");
+      if (initialSearch) setSearch(initialSearch);
+    });
   }, []);
 
   useEffect(() => {
@@ -120,7 +121,7 @@ export default function ProductsPage() {
     const { data, error: authError } = await client.auth.getUser();
     if (authError || !data.user) {
       setWishlistBusyId(null);
-      window.location.href = `/account/login?next=${encodeURIComponent("/account/wishlist")}`;
+      router.push(`/account/login?next=${encodeURIComponent("/account/wishlist")}`);
       return;
     }
     const { error: insertError } = await client
